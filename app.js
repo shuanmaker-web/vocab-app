@@ -175,34 +175,34 @@ function noteAnswer(bank, wid, mode, correct) {
 async function grade(bank, wid, mode, rating, extra = {}) {
   const type = typeOf(mode, bank), id = cardId(bank, wid, type), isNew = !S.cards.has(id);
   let rec = S.cards.get(id) || blankCard(bank, wid, type);
-  if (!S.session?.practice) {
+  const sched = !S.session?.practice && !extra.retry; // retry = a word answered wrong earlier in this round, shown again: practice only, schedule untouched
+  if (sched) {
     const wasGrad = !!rec.grad; // a graduated card never comes due, so answering one means it was a random mix-in
     const next = tuneNext(rec, S.fsrs.next(toFsrsCard(rec), new Date(), rating).card, rating);
     rec = fromFsrsCard(rec, next);
-    if (rating === 1) { rec.missed = true; rec.grad = false; rec.ok = 0; rec.mixDone = false; }
-    else if (rating >= 3 && !rec.missed && !rec.lapses) { rec.ok = (rec.ok || 0) + 1; if (rec.ok >= GRAD_AFTER) rec.grad = true; }
-    else { rec.grad = false; rec.ok = 0; rec.mixDone = false; }
-    if (wasGrad && rating >= 3 && rec.grad) rec.mixDone = true;
+    if (rating === 1) { rec.missed = true; rec.grad = false; rec.ok = 0; rec.okDay = null; rec.mixDone = false; }
+    else { const today = dayKey(); if (rec.okDay !== today) { rec.ok = (rec.ok || 0) + 1; rec.okDay = today; } if (rec.ok >= GRAD_AFTER) rec.grad = true; } // right answers count once per day
+    if (wasGrad && rating >= 2 && rec.grad) rec.mixDone = true;
     S.cards.set(id, rec); await store.putCard(rec);
   }
   const key = dayKey(); const d = (S.daily[key] ||= { reviews: 0, correct: 0, new: {} });
   d.reviews++; if (rating >= 3) d.correct++;
-  if (isNew && !S.session?.practice) d.new[`${bank}:${type}`] = (d.new[`${bank}:${type}`] || 0) + 1;
+  if (isNew && sched) d.new[`${bank}:${type}`] = (d.new[`${bank}:${type}`] || 0) + 1;
   await store.setKV('daily', S.daily);
   await store.addLog({ ts: Date.now(), cardId: id, rating, source: mode, ...extra });
   noteAnswer(bank, wid, mode, extra.correct === true || (extra.correct === undefined && rating >= 3));
   return rec;
 }
 /* Tuning on top of FSRS (stability etc. stay as FSRS computed them):
-   - answered wrong (rating 1): wait at least LAPSE_MIN_DAYS before the next review (FSRS alone says 1 day)
-   - 'graduated' words (right GRAD_AFTER times in a row, never wrong, never lapsed; card.grad) stop coming due;
+   - every answer waits at least MIN_DAYS[rating] days before the next review (FSRS alone gives 1–2 days for new words)
+   - 'graduated' words (answered right on GRAD_AFTER different days in a row since the last wrong answer — an earlier
+     wrong answer no longer blocks it; card.grad, card.ok, card.okDay) stop coming due;
      instead RANDOM_MIX of them are mixed into each round. Answering one wrong sends it back to the normal schedule. */
-const LAPSE_MIN_DAYS = 3, GRAD_AFTER = 2, RANDOM_MIX = 1;
+const MIN_DAYS = { 1: 3, 2: 3, 3: 5, 4: 10 }, GRAD_AFTER = 2, RANDOM_MIX = 1;
 function tuneNext(rec, card, rating) {
-  if (rating !== 1) return card;
-  const now = new Date(), days = (card.due - now) / DAY;
-  if (days >= LAPSE_MIN_DAYS) return card;
-  return { ...card, due: new Date(now.getTime() + LAPSE_MIN_DAYS * DAY), scheduled_days: LAPSE_MIN_DAYS };
+  const min = MIN_DAYS[rating] || 0, now = new Date(), days = (card.due - now) / DAY;
+  if (days >= min) return card;
+  return { ...card, due: new Date(now.getTime() + min * DAY), scheduled_days: min };
 }
 function previewIntervals(bank, wid) {
   const rec = S.cards.get(cardId(bank, wid, 'recog')) || blankCard(bank, wid, 'recog');
@@ -550,7 +550,7 @@ function renderFlash(head, w) {
   let body = `<div class="card q"><div class="word">${esc(w.w)}</div><div class="pos">${esc(w.pos || '')}</div><div style="margin-top:10px">${speakBtn(w)}</div>`;
   if (s.revealed) {
     body += `<div class="zh">${zhH(w.zh)}</div>${exBlock(w)}</div>`;
-    const iv = s.practice ? ['', '', '', ''] : previewIntervals(s.bank, w.id);
+    const iv = s.practice || s.wrong?.has(w.id) ? ['', '', '', ''] : previewIntervals(s.bank, w.id);
     body += `<div class="ratings">${[['忘了', 1], ['有點難', 2], ['記得', 3], ['太簡單', 4]].map(([t, r], i) => `<button class="rate r${r}" data-rate="${r}"><b>${t}</b><span>${iv[i]}</span></button>`).join('')}</div>`;
   } else body += `</div><button class="btn block" style="margin-top:14px" data-act="reveal">顯示答案</button>`;
   app.innerHTML = head + body;
@@ -600,8 +600,10 @@ function renderSummary() {
 
 /* An answer is saved the moment it is given (recordAnswer); 下一題 / advance only moves on, so closing the app on the result screen loses nothing. */
 async function recordAnswer(rating, extra = {}) {
-  const s = S.session, w = curWord(); await grade(s.bank, w.id, s.mode, rating, { wid: w.id, ...extra });
+  const s = S.session, w = curWord(), retry = !!s.wrong?.has(w.id);
+  await grade(s.bank, w.id, s.mode, rating, { wid: w.id, ...extra, ...(retry ? { retry: true } : {}) });
   s.results.push({ wid: w.id, rating });
+  if (rating === 1) (s.wrong ||= new Set()).add(w.id);
   if (rating === 1 && !s.practice && s.queue.length - s.pos < 40) { const at = Math.min(s.queue.length, s.pos + 4); s.queue.splice(at, 0, w.id); s.total++; } // see it again soon
 }
 function advance() { const s = S.session; s.pos++; s.revealed = false; s.q = null; s.spellResult = null; s.spellRec = null; s.hint = false; render(); }
@@ -778,7 +780,7 @@ document.addEventListener('click', async e => {
   if (t.dataset.rate) return answerCurrent(+t.dataset.rate);
   if (t.dataset.pick !== undefined && s.q && s.q.picked === null) {
     const i = +t.dataset.pick, w = curWord(), correct = s.q.opts[i].id === w.id, ms = Date.now() - s.q.t0;
-    s.q.picked = i; s.q.result = correct; s.q.ms = ms; render(); s.q.rec = recordAnswer(correct ? (ms < 2500 ? 4 : 3) : 1, { ms, correct }); return;
+    s.q.picked = i; s.q.result = correct; s.q.ms = ms; render(); s.q.rec = recordAnswer(correct ? (ms <= 5000 ? 3 : 2) : 1, { ms, correct }); return;
   }
   switch (t.dataset.act) {
     case 'quit': if (!s.results.length || s.pos >= s.queue.length || confirm('要離開嗎?已完成的題目會保留。')) endSession(); break;
@@ -799,7 +801,7 @@ document.addEventListener('submit', e => {
   if (e.target.id !== 'spell-form') return; e.preventDefault();
   const s = S.session, v = $('#spell-in').value; if (!v.trim() || s.spellResult) return;
   const r = checkSpelling(v, curWord()); s.spellResult = r;
-  s.spellRec = recordAnswer(r.kind === 'ok' ? (s.hintUsed ? 2 : 3) : r.kind === 'typo' ? 2 : 1, { answer: r.user, correct: r.kind === 'ok' }); render();
+  s.spellRec = recordAnswer(r.kind === 'ok' ? 3 : r.kind === 'typo' ? 2 : 1, { answer: r.user, correct: r.kind === 'ok' }); render();
 });
 document.addEventListener('keydown', e => {
   const s = S.session; if (!s) return;
