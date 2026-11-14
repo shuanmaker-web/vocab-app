@@ -85,3 +85,30 @@ IndexedDB** — it is not on any server and cannot be recovered if a change corr
 - Source text: `tools/extra/upgrade.txt` (基本字 → 升級字, 8 sets: 視覺/聽覺/觸覺/嗅覺/味覺/外貌/個性, 211 words in 8 sets (new 常用字 set: nice/bad/happy/say/walk/look…; 78 words not in GSAT list kept on purpose; L1–L2 words are 學習卡-only, no questions)) and `tools/extra/confuse.txt` (28 groups). Build: `python3 tools/build_extra.py` → `data/extra.json` (touches no other data file).
 - UI lives in the 練習題本 tab (renamed from 歷屆試題) of the 學測 bank: three sub-tabs 學測歷屆試題 / 寫作升級 / 易混淆字 with three progress bars under the switch (sw v95). Questions reuse the existing practice engine (mcq/fill) with own ids `up-…`/`cf-…` in the existing `qstats` store — no schema change. Upgrade sets have 3 stages: 學習卡 → 選擇題 → 拼字.
 - Sentences/distractors were written by Claude → teacher to review before/after first push.
+
+## 字彙王 書本單字補充(題目答案以外的字)— 進行中,started 2026-11-14
+老師會傳 字彙王 課本的單元照片;把「書上有、但不是練習題答案」的字加進 單字學習。題本(`questions.json`)不動。
+**進度:Unit 1–2 已完成(97 字,sw v114,已上線)。下一個:Unit 3。**(每做完一批就更新這行)
+
+### 收哪些字
+- 收:每個編號主字,以及其下的衍生字、同(同義)、反(反義)、形似字、易混淆、溫故、字根字首框 裡的單字。
+- 不收:「重點補充」框裡的**片語**(a sense of achievement、be familiar with、prevent sb. from V-ing…);但框裡若是單一個字(如 nonprofit)照收。
+- 不收:已經在字彙王單字庫(**任何單元**)的字 — 即使書上詞性/意思不同(例:produce n. 農產品 已在 Unit 1 → 跳過)。腳本會自動跳過並列出。
+- 不改原本 1,492 個題目答案字(它們的釋義照官方解答,只有題目那個意思 — 老師已確認維持原狀)。
+- 照片裡出現的下一單元開頭(例:Unit 2 最後一頁帶到 Unit 3 的 amaze)先不加,等該單元照片到齊再做。
+
+### 格式(照書、照學測單字表)
+- 詞性:vt./vi. 一律寫 `v.`;其餘 `n.` `adj.` `adv.` …
+- **多詞性 = 學測單字表格式**:pos 依書上順序寫 `n./v.`,zh 寫 `n. 傷害;危害 ｜ v. 傷害;危害`(全形「｜」前後各一空格;App 會分行顯示)。只有 vt./vi. 差別的(approve、vary)算同一詞性,不用 ｜。
+- 同詞性多個意思用半形 `;` 連接,照書上所有意思全收(例:passage 文章段落;通過;通道)。
+- 拿掉用法括號:(+ to sb.)、(+ of)、(make a ~)、(需使用儀器)、(學習理解能力佳)等;保留詞義本身的括號,如 情感(上)的、說服(力)。
+- 「…」用單一個;sb. / sth. / one's。
+- ex:書上第一個例句(對應第一個詞性),照抄英文,不加中文。
+- 排序:接在該單元原有字的後面,照書上順序(學生會先學完題目答案字才輪到新字)。
+
+### 步驟
+1. 從照片逐頁轉錄成 `tools/book_words/uNN-uMM.tsv`(欄位 unit/word/pos/zh/ex,tab 分隔;參考 `u01-u02.tsv`)。
+2. `python3 tools/book_words/add_book_words.py tools/book_words/uNN-uMM.tsv` 先 dry run(檢查重複、格式),再加 `--apply`。腳本保證舊資料不變。
+3. 把新增清單(每單元:字 詞性 釋義)+ 跳過的字與原因 列給老師核對。
+4. 本機測試(python3 -m http.server + Playwright):字卡/選擇題/拼字 都能出新字、多詞性分行。測法:在 page 裡把該單元原有字塞進 `S.cards`(只在記憶體),新字就會當新卡出現。
+5. bump `sw.js` VERSION → 等老師說 OK → push → 更新上面「進度」那行。
