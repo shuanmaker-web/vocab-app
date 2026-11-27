@@ -88,6 +88,8 @@ const cardId = (bank, wid, type) => `${bank}:${wid}:${type}`;
 const typeOf = (mode, bank) => (mode === 'spell' ? 'spell' : mode === 'mcq' && bank === 'gsat' ? 'mcq' : 'recog');
 const recogCards = (bank, wid) => [S.cards.get(cardId(bank, wid, 'recog')), bank === 'gsat' ? S.cards.get(cardId(bank, wid, 'mcq')) : null].filter(Boolean); // flashcard (+ GSAT multiple-choice) cards of a word
 // 「已學」(all banks): answered in BOTH multiple choice and spelling (flashcards alone don't count).
+// 「已畢業」: graduated in BOTH multiple choice and spelling (so it is always a subset of 已學)
+const isGraduated = (bank, wid) => !!S.cards.get(cardId(bank, wid, typeOf('mcq', bank)))?.grad && !!S.cards.get(cardId(bank, wid, 'spell'))?.grad;
 const isLearned = (bank, wid) => { const m = S.modes?.get(bank + ':' + wid); return !!m && m.has('mcq') && m.has('spell'); };
 
 function makeFsrs() {
@@ -399,10 +401,10 @@ function renderProgress() {
     if (bankQs('material').length) html += qProgressHtml('material', '練習題本');
     if (mat.length) {
       let learned = 0, mastered = 0, due = 0;
-      for (const w of mat) { const key = 'material:' + w.id, c = S.cards.get(cardId('material', w.id, 'recog')), lrn = isLearned('material', w.id); if (lrn) learned++; if (lrn && S.spellOK?.has(key) && c && c.stability >= 21) mastered++; if (c && c.due <= now && !c.grad) due++; } // mastered ⊆ learned
-      html += `<div class="sec-t" style="margin-top:18px">單字學習</div><div class="stat-grid"><div class="stat pstat"><b>${learned}</b><span>已學 / ${mat.length}</span></div><div class="stat pstat"><b>${mastered}</b><span>已精熟 / ${mat.length}</span></div><div class="stat pstat"><b>${due}</b><span>待複習</span></div></div>
+      for (const w of mat) { const key = 'material:' + w.id, c = S.cards.get(cardId('material', w.id, 'recog')), lrn = isLearned('material', w.id); if (lrn) learned++; if (lrn && isGraduated('material', w.id)) mastered++; if (c && c.due <= now && !c.grad) due++; } // mastered ⊆ learned
+      html += `<div class="sec-t" style="margin-top:18px">單字學習</div><div class="stat-grid"><div class="stat pstat"><b>${learned}</b><span>已學 / ${mat.length}</span></div><div class="stat pstat"><b>${mastered}</b><span>已畢業 / ${mat.length}</span></div><div class="stat pstat"><b>${due}</b><span>待複習</span></div></div>
       <div class="pbar" style="margin-top:10px"><i class="g" style="width:${learned / mat.length * 100}%"></i><em>${Math.round(learned / mat.length * 100)}%</em></div><div class="small muted" style="margin-top:6px">已學的單字佔全部 ${mat.length} 個的比例</div>
-      <p class="small muted" style="margin-top:6px">已學 = 選擇題與拼字都答過(只用字卡不算);精熟 = 已學 且 拼字答對過 且 記憶穩定度 ≥ 21 天</p>`;
+      <p class="small muted" style="margin-top:6px">已學 = 選擇題與拼字都答過(只用字卡不算);已畢業 = 選擇題與拼字都畢業(不會再出現)</p>`;
     }
     html += '</section>';
   }
@@ -415,14 +417,14 @@ function renderProgress() {
       const key = bank + ':' + w.id, modes = S.modes?.get(key)?.size || 0, cs = recogCards(bank, w.id);
       const lrn = isLearned(bank, w.id); // mastered is always a subset of learned
       if (lrn) { learned++; g.l++; }
-      if (lrn && S.spellOK?.has(key) && cs.some(c => c.stability >= 21)) { mastered++; g.m++; }
+      if (lrn && isGraduated(bank, w.id)) { mastered++; g.m++; }
       if (cs.some(c => c.due <= now && !c.grad)) due++;
     }
     const exam = bankQs(bank).length ? qProgressHtml(bank, '歷屆試題 · 詞彙題') + '<div class="sec-t" style="margin-top:18px">單字學習</div>' : '';
     html += `<section class="card"><h2>${BANKS[bank].name}</h2>${exam}<div class="stat-grid" style="margin-top:8px">
-      <div class="stat pstat"><b>${learned}</b><span>已學 / ${ws.length}</span></div><div class="stat pstat"><b>${mastered}</b><span>已精熟 / ${ws.length}</span></div><div class="stat pstat"><b>${due}</b><span>待複習</span></div></div>`;
+      <div class="stat pstat"><b>${learned}</b><span>已學 / ${ws.length}</span></div><div class="stat pstat"><b>${mastered}</b><span>已畢業 / ${ws.length}</span></div><div class="stat pstat"><b>${due}</b><span>待複習</span></div></div>`;
     if (bank === 'gsat') html += '<div style="margin-top:12px">' + Object.keys(byLv).sort().map(l => { const v = byLv[l]; const seg = c => c > 0 ? Math.max(4, c / v.n * 100) : 0; return `<div class="lvl"><span>L${l}</span><div class="track"><i class="m" style="width:${seg(v.m)}%"></i><i class="l" style="width:${seg(v.l - v.m)}%"></i></div><span class="muted small">${v.l}/${v.n}</span></div>`; }).join('') + '</div>';
-    html += '<p class="small muted">已學 = 選擇題與拼字都答過(只用字卡不算);精熟 = 已學 且 拼字答對過 且 記憶穩定度 ≥ 21 天。深色＝精熟,淺色＝已學未精熟;右側數字為已學／該級總數</p></section>';
+    html += '<p class="small muted">已學 = 選擇題與拼字都答過(只用字卡不算);已畢業 = 選擇題與拼字都畢業(不會再出現)。深色＝已畢業,淺色＝已學未畢業;右側數字為已學／該級總數</p></section>';
   }
   const lvl = n => n === 0 ? 0 : n <= 20 ? 1 : 2;
   const exD = S.settings.examDate ? new Date(S.settings.examDate + 'T00:00:00') : null, left = exD ? Math.ceil((exD - new Date()) / DAY) : -1;
