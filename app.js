@@ -157,12 +157,8 @@ function buildQueue(bank, mode, practice = false) {
   // gsat: words already studied in another mode come first (so 選擇題 / 拼字 redo the same batch as 字卡), then the fixed sequence
   const other = new Set(gsat ? freshPool.filter(w => ['recog', 'mcq', 'spell'].some(t => t !== type && S.cards.has(cardId(bank, w.id, t)))).map(w => w.id) : []);
   const fresh = (gsat ? freshPool.slice().sort((a, b) => other.has(b.id) - other.has(a.id) || bySeq(a, b)) : freshPool).slice(0, newLeft).map(w => w.id);
-  // graduated words (answered right every time) no longer come due; a few random ones are mixed into each round instead
-  const base = [...due, ...fresh], pool = words.filter(w => { const c = S.cards.get(cardId(bank, w.id, type)); return c?.grad && !c.mixDone; }); // mixDone: already mixed in once and answered right → not mixed in again
-  if (!base.length || !pool.length) return base.slice(0, size);
-  const pick = shuffle(pool).slice(0, Math.min(RANDOM_MIX, pool.length)).map(w => w.id), out = base.slice(0, Math.max(1, size - pick.length));
-  for (const id of pick) out.splice(Math.floor(Math.random() * (out.length + 1)), 0, id);
-  return out;
+  // graduated words never come back (no random mix-in since v115)
+  return [...due, ...fresh].slice(0, size);
 }
 
 /* ---------- grading ---------- */
@@ -177,12 +173,12 @@ async function grade(bank, wid, mode, rating, extra = {}) {
   let rec = S.cards.get(id) || blankCard(bank, wid, type);
   const sched = !S.session?.practice && !extra.retry; // retry = a word answered wrong earlier in this round, shown again: practice only, schedule untouched
   if (sched) {
-    const wasGrad = !!rec.grad; // a graduated card never comes due, so answering one means it was a random mix-in
-    const next = tuneNext(rec, S.fsrs.next(toFsrsCard(rec), new Date(), rating).card, rating);
+    const next = tuneNext(rec, S.fsrs.next(toFsrsCard(rec), new Date(), rating).card, rating, mode);
     rec = fromFsrsCard(rec, next);
-    if (rating === 1) { rec.missed = true; rec.grad = false; rec.ok = 0; rec.okDay = null; rec.mixDone = false; }
-    else { const today = dayKey(); if (rec.okDay !== today) { rec.ok = (rec.ok || 0) + 1; rec.okDay = today; } if (rec.ok >= GRAD_AFTER) rec.grad = true; } // right answers count once per day
-    if (wasGrad && rating >= 2 && rec.grad) rec.mixDone = true;
+    if (rating === 1) { rec.missed = true; rec.grad = false; rec.ok = 0; rec.okDay = null; }
+    else if (rating >= 3) rec.grad = true; // 記得 / 太簡單 → graduated at once, never reviewed again
+    else if (extra.correct !== false) { const today = dayKey(); if (rec.okDay !== today) { rec.ok = (rec.ok || 0) + 1; rec.okDay = today; } if (rec.ok >= GRAD_AFTER) rec.grad = true; } // 有點難 answered right: counts once per day
+    // (a wrong multiple-choice answer is rated 有點難 for scheduling but never counts toward graduation)
     S.cards.set(id, rec); await store.putCard(rec);
   }
   const key = dayKey(); const d = (S.daily[key] ||= { reviews: 0, correct: 0, new: {} });
@@ -195,19 +191,19 @@ async function grade(bank, wid, mode, rating, extra = {}) {
 }
 /* Tuning on top of FSRS (stability etc. stay as FSRS computed them):
    - every answer waits at least MIN_DAYS[rating] days before the next review (FSRS alone gives 1–2 days for new words)
-   - 'graduated' words (answered right on GRAD_AFTER different days in a row since the last wrong answer — an earlier
-     wrong answer no longer blocks it; card.grad, card.ok, card.okDay) stop coming due;
-     instead RANDOM_MIX of them are mixed into each round. Answering one wrong sends it back to the normal schedule. */
-const MIN_DAYS = { 1: 3, 2: 3, 3: 5, 4: 10 }, GRAD_AFTER = 2, RANDOM_MIX = 1;
-function tuneNext(rec, card, rating) {
-  const min = MIN_DAYS[rating] || 0, now = new Date(), days = (card.due - now) / DAY;
+   - 'graduated' words (card.grad) never come due again. A word graduates the first time it is rated 記得 or 太簡單
+     (any mode), or after GRAD_AFTER different days answered right with 有點難 (card.ok, card.okDay).
+   - multiple choice: right within MCQ_FAST_MS = 記得, slower = 有點難, wrong = 有點難 (no 忘了 in multiple choice). */
+const MIN_DAYS = { 1: 3, 2: 3, 3: 5, 4: 10 }, HARD_DAYS_10 = 10, GRAD_AFTER = 2, MCQ_FAST_MS = 10000; // 有點難 in multiple choice (slow or wrong) and spelling (one-letter typo) waits HARD_DAYS_10
+function tuneNext(rec, card, rating, mode) {
+  const min = ((mode === 'mcq' || mode === 'spell') && rating === 2 ? HARD_DAYS_10 : MIN_DAYS[rating]) || 0, now = new Date(), days = (card.due - now) / DAY;
   if (days >= min) return card;
   return { ...card, due: new Date(now.getTime() + min * DAY), scheduled_days: min };
 }
 function previewIntervals(bank, wid) {
   const rec = S.cards.get(cardId(bank, wid, 'recog')) || blankCard(bank, wid, 'recog');
   const r = S.fsrs.repeat(toFsrsCard(rec), new Date());
-  return [1, 2, 3, 4].map(k => fmtIv(+tuneNext(rec, r[k].card, k).due - Date.now()));
+  return [1, 2, 3, 4].map(k => k >= 3 ? '畢業' : fmtIv(+tuneNext(rec, r[k].card, k).due - Date.now()));
 }
 function fmtIv(ms) {
   const d = ms / DAY; if (d < 0.5) return '今天'; if (d < 30) return `${Math.max(1, Math.round(d))} 天`; if (d < 365) return `${Math.round(d / 30)} 個月`; return `${(d / 365).toFixed(1)} 年`;
@@ -603,8 +599,9 @@ async function recordAnswer(rating, extra = {}) {
   const s = S.session, w = curWord(), retry = !!s.wrong?.has(w.id);
   await grade(s.bank, w.id, s.mode, rating, { wid: w.id, ...extra, ...(retry ? { retry: true } : {}) });
   s.results.push({ wid: w.id, rating });
-  if (rating === 1) (s.wrong ||= new Set()).add(w.id);
-  if (rating === 1 && !s.practice && s.queue.length - s.pos < 40) { const at = Math.min(s.queue.length, s.pos + 4); s.queue.splice(at, 0, w.id); s.total++; } // see it again soon
+  const wrong = rating === 1 || extra.correct === false;
+  if (wrong) (s.wrong ||= new Set()).add(w.id);
+  if (wrong && !s.practice && s.queue.length - s.pos < 40) { const at = Math.min(s.queue.length, s.pos + 4); s.queue.splice(at, 0, w.id); s.total++; } // see it again soon
 }
 function advance() { const s = S.session; s.pos++; s.revealed = false; s.q = null; s.spellResult = null; s.spellRec = null; s.hint = false; render(); }
 async function answerCurrent(rating, extra = {}) { await recordAnswer(rating, extra); advance(); }
@@ -780,7 +777,7 @@ document.addEventListener('click', async e => {
   if (t.dataset.rate) return answerCurrent(+t.dataset.rate);
   if (t.dataset.pick !== undefined && s.q && s.q.picked === null) {
     const i = +t.dataset.pick, w = curWord(), correct = s.q.opts[i].id === w.id, ms = Date.now() - s.q.t0;
-    s.q.picked = i; s.q.result = correct; s.q.ms = ms; render(); s.q.rec = recordAnswer(correct ? (ms <= 5000 ? 3 : 2) : 1, { ms, correct }); return;
+    s.q.picked = i; s.q.result = correct; s.q.ms = ms; render(); s.q.rec = recordAnswer(correct && ms <= MCQ_FAST_MS ? 3 : 2, { ms, correct }); return;
   }
   switch (t.dataset.act) {
     case 'quit': if (!s.results.length || s.pos >= s.queue.length || confirm('要離開嗎?已完成的題目會保留。')) endSession(); break;
