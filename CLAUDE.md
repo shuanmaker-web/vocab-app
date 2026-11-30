@@ -112,3 +112,12 @@ IndexedDB** — it is not on any server and cannot be recovered if a change corr
 3. 把新增清單(每單元:字 詞性 釋義)+ 跳過的字與原因 列給老師核對。
 4. 本機測試(python3 -m http.server + Playwright):字卡/選擇題/拼字 都能出新字、多詞性分行。測法:在 page 裡把該單元原有字塞進 `S.cards`(只在記憶體),新字就會當新卡出現。
 5. bump `sw.js` VERSION → 等老師說 OK → push → 更新上面「進度」那行。
+
+## 字彙王 Level 6 — added 2026-11-30, sw v117
+- 字彙王 bank 改名「字彙王 Level 3-6」,單字學習 / 練習題本 頁上方有 **Level 3-5 ｜ Level 6** 切換(存在 settings.matBook,'35' 或 '6')。
+- Level 6(Unit 1–25)資料放在 **`data/material6.json`(words)** 與 **`data/questions6.json`(questions)**,格式同 material.json / questions.json。
+  目前兩個檔都是空的。**單字 id 用 `m6-` 開頭、題目 id 用 `L6-` 開頭(例 `L6-u1-1`),題目的 `wid` 指向 `m6-` 單字**
+  (loader 也會自動補前綴),所以與 Level 3-5 的 id/學生進度不會衝突。原本的 material.json / questions.json 完全沒動。
+- 同一個 bank('material'),載入時 Level 6 項目被標 `book: 6`;`bankQs` / `scopeWords` / `unitNums` 只看目前那一冊。
+  單元範圍各冊分開(unitFrom/unitTo vs unitFrom6/unitTo6);每日新字額度也分開(daily key `material6:<type>`)。
+- 進度頁會分別顯示 Level 3-5 與 Level 6 兩個框(有資料的才顯示)。

@@ -12,7 +12,7 @@ const dayKey = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const BANKS = {
   gsat: { name: '學測單字表', file: 'data/gsat.json', qtab: '練習題本', qtitle: '學測歷屆試題', qfile: 'data/gsat_questions.json' },
-  material: { name: '字彙王 Level 3-5', file: 'data/material.json', qtab: '練習題本', qtitle: '字彙王 Level 3-5  練習題本', qfile: 'data/questions.json' },
+  material: { name: '字彙王 Level 3-6', file: 'data/material.json', qtab: '練習題本', qtitle: '字彙王 Level 3-6  練習題本', qfile: 'data/questions.json', file6: 'data/material6.json', qfile6: 'data/questions6.json' },
 };
 const MODES = { flash: '字卡', mcq: '選擇題', spell: '拼字' };
 const QTYPES = { fill: '一、文意字彙', mcq: '二、選擇題', match: '三、配合題' };
@@ -24,7 +24,21 @@ const EXAM_PRESETS = [
   { name: '段考', date: '' },
   { name: '期末考', date: '' },
 ];
-const DEFAULTS = { newPerDay: 20, sessionSize: 20, retention: 0.9, examName: '學測', examDate: '2027-01-22', progressDays: 0, levels: [3, 4, 5], unitFrom: null, unitTo: null, lastBackupAt: 0 };
+const DEFAULTS = { newPerDay: 20, sessionSize: 20, retention: 0.9, examName: '學測', examDate: '2027-01-22', progressDays: 0, levels: [3, 4, 5], unitFrom: null, unitTo: null, unitFrom6: null, unitTo6: null, matBook: '35', lastBackupAt: 0 };
+/* 字彙王 has two books in ONE bank ('material'): Level 3-5 (Unit 1–75) and Level 6 (Unit 1–25). Level 6 items carry book: 6 and
+   ids prefixed m6- / L6- so they never collide with Level 3-5 (whose ids and saved progress stay exactly as before). */
+const BOOKS = { '35': 'Level 3-5', '6': 'Level 6' };
+const mBook = () => (S.bookOverride ?? S.settings.matBook) === '6' ? 6 : 35;
+const bookOf = x => x && x.book === 6 ? 6 : 35;
+const inBook = x => bookOf(x) === mBook();
+const bookWords = () => S.words.material.filter(inBook);
+const uKeys = () => mBook() === 6 ? ['unitFrom6', 'unitTo6'] : ['unitFrom', 'unitTo'];
+const newKey = (bank, type, b = mBook()) => bank === 'material' && b === 6 ? `material6:${type}` : `${bank}:${type}`; // Level 6 gets its own daily new-word quota
+function withBook(b, fn) { const o = S.bookOverride; S.bookOverride = String(b); try { return fn(); } finally { S.bookOverride = o; } }
+function bookSwitch() { // Level 3-5 / Level 6 switch shown on 單字學習 and 練習題本
+  const cur = mBook() === 6 ? '6' : '35';
+  return `<div class="chips book-sw" role="tablist" style="margin-top:12px">${['35', '6'].map(k => `<button class="chip ${cur === k ? 'on' : ''}" role="tab" aria-selected="${cur === k}" data-mbook="${k}">${BOOKS[k]}</button>`).join('')}</div>`;
+}
 
 /* ---------- storage (IndexedDB, with in-memory fallback) ---------- */
 const store = (() => {
@@ -108,6 +122,12 @@ async function loadBank(bank) {
     S.words[bank] = (j.words || []).map((w, i) => ({ ...w, bank, idx: i, id: w.id || `${bank}-${i}` }));
     BANKS[bank].meta = j.meta || {};
   } catch (e) { S.words[bank] = []; BANKS[bank].meta = { error: true }; }
+  if (BANKS[bank].file6) try { // 字彙王 Level 6 (optional file; empty until its units are added)
+    const r = await fetch(BANKS[bank].file6, { cache: 'no-cache' });
+    if (!r.ok) throw new Error(r.status);
+    const j = await r.json(), base = S.words[bank].length;
+    for (const [i, w] of (j.words || []).entries()) { const id = String(w.id || `${bank}6-${i}`); S.words[bank].push({ ...w, bank, book: 6, idx: base + i, id: id.startsWith('m6-') ? id : 'm6-' + id.replace(/^m-/, '') }); }
+  } catch (e) { /* no Level 6 data yet */ }
   for (const w of S.words[bank]) wordById[`${bank}:${w.id}`] = w;
 }
 async function loadQuestions() {
@@ -120,17 +140,27 @@ async function loadQuestions() {
       for (const q of j.questions || []) { q.bank = bank; S.questions.push(q); }
       S.qmeta[bank] = j.meta || {};
     } catch (e) { S.qmeta[bank] = { error: true }; }
+    if (BANKS[bank].qfile6) try { // 字彙王 Level 6 questions
+      const r = await fetch(BANKS[bank].qfile6, { cache: 'no-cache' });
+      if (!r.ok) throw new Error(r.status);
+      const j = await r.json();
+      for (const q of j.questions || []) {
+        q.bank = bank; q.book = 6; q.id = String(q.id).startsWith('L6-') ? q.id : 'L6-' + q.id;
+        if (q.wid && !String(q.wid).startsWith('m6-')) q.wid = 'm6-' + String(q.wid).replace(/^m-/, '');
+        S.questions.push(q);
+      }
+    } catch (e) { /* no Level 6 questions yet */ }
   }
   for (const q of S.questions) qById[q.id] = q;
 }
 /* 'w' is what is shown (美式拼法); optional 'alt' = extra spellings that also count as correct when spelling (e.g. offense / offence). */
 const answers = w => [...String(w.w).split('/'), ...(w.alt ? String(w.alt).split('/') : [])].map(s => s.trim()).filter(Boolean);
-const unitNums = () => [...new Set(S.words.material.map(w => w.unit).filter(n => n != null))].sort((a, b) => a - b);
+const unitNums = () => [...new Set(bookWords().map(w => w.unit).filter(n => n != null))].sort((a, b) => a - b);
 function scopeWords(bank) {
   const ws = S.words[bank];
   if (bank === 'gsat') { const lv = S.settings.levels; return ws.filter(w => lv.includes(w.lv)); }
-  const u = unitNums(), lo = S.settings.unitFrom ?? u[0], hi = S.settings.unitTo ?? u[u.length - 1];
-  return ws.filter(w => w.unit == null || (w.unit >= lo && w.unit <= hi));
+  const u = unitNums(), [kf, kt] = uKeys(), lo = S.settings[kf] ?? u[0], hi = S.settings[kt] ?? u[u.length - 1];
+  return ws.filter(w => inBook(w) && (w.unit == null || (w.unit >= lo && w.unit <= hi)));
 }
 
 /* ---------- queue ---------- */
@@ -138,8 +168,8 @@ function countsFor(bank, mode) {
   const type = typeOf(mode, bank), now = Date.now(), words = scopeWords(bank);
   let due = 0, fresh = 0;
   for (const w of words) { const c = S.cards.get(cardId(bank, w.id, type)); if (!c) fresh++; else if (c.due <= now && !c.grad) due++; }
-  const used = (S.daily[dayKey()]?.new?.[`${bank}:${type}`]) || 0;
-  return { due, fresh, newLeft: Math.max(0, Math.min(fresh, S.settings.newPerDay + (S.daily[dayKey()]?.bonus?.[`${bank}:${type}`] || 0) - used)), total: words.length };
+  const used = (S.daily[dayKey()]?.new?.[newKey(bank, type)]) || 0;
+  return { due, fresh, newLeft: Math.max(0, Math.min(fresh, S.settings.newPerDay + (S.daily[dayKey()]?.bonus?.[newKey(bank, type)] || 0) - used)), total: words.length };
 }
 /* GSAT words come in ONE fixed, scrambled order (a hash of the word id, not a new random shuffle per session),
    so 字卡 / 選擇題 / 拼字 all walk the same sequence. Nothing is stored; the order is identical on every device. */
@@ -148,7 +178,7 @@ const bySeq = (a, b) => seqKey(a.id) - seqKey(b.id) || (a.id < b.id ? -1 : 1);
 function buildQueue(bank, mode, practice = false) {
   const type = typeOf(mode, bank), now = Date.now(), words = scopeWords(bank), size = S.settings.sessionSize;
   if (practice) {
-    let seen = words.filter(w => S.cards.has(cardId(bank, w.id, type))); if (!seen.length) seen = S.words[bank].filter(w => S.cards.has(cardId(bank, w.id, type)));
+    let seen = words.filter(w => S.cards.has(cardId(bank, w.id, type))); if (!seen.length) seen = S.words[bank].filter(w => (bank !== 'material' || inBook(w)) && S.cards.has(cardId(bank, w.id, type)));
     return shuffle(seen).slice(0, 10).map(w => w.id);
   }
   const gsat = bank === 'gsat', dk = x => dayKey(new Date(x.c.due)); // gsat: due cards go by due day, then the fixed sequence
@@ -185,7 +215,7 @@ async function grade(bank, wid, mode, rating, extra = {}) {
   }
   const key = dayKey(); const d = (S.daily[key] ||= { reviews: 0, correct: 0, new: {} });
   d.reviews++; if (rating >= 3) d.correct++;
-  if (isNew && sched) d.new[`${bank}:${type}`] = (d.new[`${bank}:${type}`] || 0) + 1;
+  if (isNew && sched) { const nk = newKey(bank, type, bookOf(wordById[`${bank}:${wid}`])); d.new[nk] = (d.new[nk] || 0) + 1; }
   await store.setKV('daily', S.daily);
   await store.addLog({ ts: Date.now(), cardId: id, rating, source: mode, ...extra });
   noteAnswer(bank, wid, mode, extra.correct === true || (extra.correct === undefined && rating >= 3));
@@ -320,15 +350,15 @@ function iosHint() {
   return `<div class="ios-hint">📱 <b>請先加入主畫面再開始背!</b> 點 Safari 的「分享」→「加入主畫面」。只在 Safari 分頁使用的話,一週沒開,學習進度可能會被清除。</div>`;
 }
 function bankCard(bank) {
-  const info = BANKS[bank], ws = S.words[bank];
+  const info = BANKS[bank], ws = bank === 'material' ? bookWords() : S.words[bank];
   const sample = info.meta?.sample ? `<div class="sample-banner">目前是<b>示範資料</b>(${esc(info.meta.note || '請以正式單字庫取代')})</div>` : '';
   let chips = '';
   if (bank === 'gsat') chips = `<div class="chips" data-chips="levels">${[1, 2, 3, 4, 5, 6].map(l => `<button class="chip ${S.settings.levels.includes(l) ? 'on' : ''}" data-level="${l}">L${l}</button>`).join('')}</div>`;
   else if (unitNums().length > 1) {
-    const u = unitNums(), lo = S.settings.unitFrom ?? u[0], hi = S.settings.unitTo ?? u[u.length - 1], opt = v => u.map(n => `<option value="${n}" ${n === v ? 'selected' : ''}>Unit ${n}</option>`).join('');
+    const u = unitNums(), [kf, kt] = uKeys(), lo = S.settings[kf] ?? u[0], hi = S.settings[kt] ?? u[u.length - 1], opt = v => u.map(n => `<option value="${n}" ${n === v ? 'selected' : ''}>Unit ${n}</option>`).join('');
     chips = `<div class="row wrap" style="margin:10px 0 12px"><span class="muted small">單元範圍</span><select id="u-from">${opt(lo)}</select><span class="muted small">到</span><select id="u-to">${opt(hi)}</select></div>`;
   }
-  if (!ws.length) return `<section class="card"><h2>${info.name}</h2><p class="muted">尚未匯入單字庫(<code>${info.file}</code>)。</p></section>`;
+  if (!ws.length) return bank === 'material' && mBook() === 6 ? `<section class="card"><h2>${info.name}</h2><p class="muted">Level 6 單字還沒加入,敬請期待。</p></section>` : `<section class="card"><h2>${info.name}</h2><p class="muted">尚未匯入單字庫(<code>${info.file}</code>)。</p></section>`;
   const modes = Object.keys(MODES).map(m => {
     const c = countsFor(bank, m), n = c.due + c.newLeft;
     return `<button class="mode" data-start="${bank}:${m}" ${c.total ? '' : 'disabled'}><b>${MODES[m]}</b><span>${n ? `${c.due} 複習 · ${c.newLeft} 新` : '今日完成 ✓'}</span></button>`;
@@ -370,18 +400,18 @@ function renderLanding() {
     <div class="land">
       <div class="land-top"><div class="row" style="gap:8px">${examLine()}</div></div>
       <img class="land-logo" src="icons/logo.png" alt="Vocaboo" draggable="false">
-      <div class="duo-img"><img src="icons/landing-duo.png" alt="學測單字表、字彙王 Level 3-5" draggable="false"><button class="hit hit-gsat" data-enter="gsat" aria-label="學測單字表"></button><button class="hit hit-material" data-enter="material" aria-label="字彙王 Level 3-5"></button></div>
+      <div class="duo-img"><img src="icons/landing-duo-36.png" alt="學測單字表、字彙王 Level 3-6" draggable="false"><button class="hit hit-gsat" data-enter="gsat" aria-label="學測單字表"></button><button class="hit hit-material" data-enter="material" aria-label="字彙王 Level 3-6"></button></div>
       ${store.volatile ? '<p class="small" style="color:#fff"><b>⚠ 此瀏覽器無法儲存資料,關閉後進度會消失</b></p>' : ''}
     </div>`;
 }
 function renderHome() {
   const today = S.daily[dayKey()]?.correct || 0;
   app.innerHTML = `${iosHint()}
-    <div class="hero"><h1>${BANKS[S.bank].name}</h1>${examCal()}</div>
-    <div class="stack">${bankCard(S.bank)}
+    <div class="hero"><h1>${BANKS[S.bank].name}</h1>${examCal()}</div>${S.bank === 'material' ? bookSwitch() : ''}
+    <div class="stack"${S.bank === 'material' ? ' style="margin-top:12px"' : ''}>${bankCard(S.bank)}
     <p class="today-n">今天答對 ${today} 題${store.volatile ? '<br><b style="color:var(--bad)">⚠ 此瀏覽器無法儲存資料,關閉後進度會消失</b>' : ''}</p></div>`;
   const uf = $('#u-from'), ut = $('#u-to');
-  if (uf && ut) { const h = async () => { let a = +uf.value, b = +ut.value; if (a > b) [a, b] = [b, a]; S.settings.unitFrom = a; S.settings.unitTo = b; await saveSettings(); render(); }; uf.onchange = h; ut.onchange = h; }
+  if (uf && ut) { const h = async () => { let a = +uf.value, b = +ut.value; if (a > b) [a, b] = [b, a]; const [kf, kt] = uKeys(); S.settings[kf] = a; S.settings[kt] = b; await saveSettings(); render(); }; uf.onchange = h; ut.onchange = h; }
 }
 
 
@@ -395,9 +425,9 @@ function qProgressHtml(bank, title) { // 練習題 / 歷屆試題 progress block
 function renderProgress() {
   const now = Date.now(); let html = '<h1>進度</h1><div class="stack" style="margin-top:12px">';
   // ---- 教材:練習題本 + 單字,同一個框 ----
-  const mat = S.words.material || [];
-  if (S.bank === 'material' && (bankQs('material').length || mat.length)) {
-    html += '<section class="card"><h2>字彙王 Level 3-5</h2>';
+  if (S.bank === 'material') for (const bk of ['35', '6']) withBook(bk, () => {
+    const mat = bookWords(); if (!bankQs('material').length && !mat.length) return;
+    html += `<section class="card"><h2>字彙王 ${BOOKS[bk]}</h2>`;
     if (bankQs('material').length) html += qProgressHtml('material', '練習題本');
     if (mat.length) {
       let learned = 0, mastered = 0, due = 0;
@@ -407,7 +437,7 @@ function renderProgress() {
       <p class="small muted" style="margin-top:6px">已學 = 選擇題與拼字都答過(只用字卡不算);已畢業 = 選擇題與拼字都畢業(不會再出現)</p>`;
     }
     html += '</section>';
-  }
+  });
   for (const bank of Object.keys(BANKS).filter(k => k !== 'material' && k === S.bank)) {
     const ws = S.words[bank]; if (!ws.length) continue;
     let learned = 0, mastered = 0, due = 0;
@@ -507,7 +537,7 @@ const saveSettings = () => store.setKV('settings', S.settings);
 
 /* ---------- session ---------- */
 function doneSheet(bank, mode) {
-  const { fresh } = countsFor(bank, mode), more = Math.min(20, fresh), seen = S.words[bank].some(w => S.cards.has(cardId(bank, w.id, typeOf(mode, bank))));
+  const { fresh } = countsFor(bank, mode), more = Math.min(20, fresh), seen = S.words[bank].some(w => (bank !== 'material' || inBook(w)) && S.cards.has(cardId(bank, w.id, typeOf(mode, bank))));
   const el = document.createElement('div'); el.className = 'sheet-bg';
   el.innerHTML = `<div class="sheet card"><h2>今天的進度已完成 ✓</h2><p class="muted small">你想怎麼繼續?</p>
     <button class="btn block" data-sheet="more" ${more ? '' : 'disabled'}>再學 ${more} 個新字${more ? '' : '(沒有新字了)'}</button>
@@ -516,7 +546,7 @@ function doneSheet(bank, mode) {
   el.onclick = async e => {
     const a = e.target.dataset.sheet; if (!a && e.target !== el) return;
     el.remove();
-    if (a === 'more') { const d = (S.daily[dayKey()] ||= { reviews: 0, correct: 0, new: {} }); d.bonus ||= {}; const k = `${bank}:${typeOf(mode, bank)}`; d.bonus[k] = (d.bonus[k] || 0) + more; await store.setKV('daily', S.daily); startSession(bank, mode); }
+    if (a === 'more') { const d = (S.daily[dayKey()] ||= { reviews: 0, correct: 0, new: {} }); d.bonus ||= {}; const k = newKey(bank, typeOf(mode, bank)); d.bonus[k] = (d.bonus[k] || 0) + more; await store.setKV('daily', S.daily); startSession(bank, mode); }
     else if (a === 'practice') startSession(bank, mode, true);
   };
   document.body.appendChild(el);
@@ -617,7 +647,7 @@ function sentenceHtml(q, revealed, wrongPick) {
   return esc(q.q.slice(0, m.index)) + '<mark class="ans">' + esc(ans) + '</mark>' + esc(q.q.slice(m.index + m[0].length));
 }
 const qSt = id => S.qstats.get(id);
-const bankQs = (bank = S.bank) => S.questions.filter(q => q.bank === bank); // questions of one bank (教材 / 學測)
+const bankQs = (bank = S.bank) => S.questions.filter(q => q.bank === bank && (bank !== 'material' || inBook(q))); // questions of one bank (教材 / 學測); 字彙王: only the current book
 const unitName = (u, bank = S.bank, long = false) => bank === 'gsat' ? (long ? `${u} 學年度學測` : `${u} 學測`) : `Unit ${u}`;
 const qKind = q => q.bank === 'gsat' ? '詞彙題' : QTYPES[q.type];
 const srcNote = q => q.bank === 'gsat' ? `<div class="small muted src-note">${q.unit} 學測</div>` : '';
@@ -650,12 +680,13 @@ function unitTile(u) {
 function renderPractice() {
   const B = BANKS[S.bank], gsat = S.bank === 'gsat', uw = gsat ? '年度' : '單元';
   if (S.pview && S.pview[0] === 'x' && typeof renderExtraView === 'function') return renderExtraView();
-  if (!bankQs().length) { app.innerHTML = `<h1>${B.qtitle}</h1><p class="muted" style="margin-top:12px">尚未匯入題庫(<code>${B.qfile}</code>)。</p>`; return; }
+  const bsw = S.bank === 'material' ? bookSwitch() : '';
+  if (!bankQs().length) { app.innerHTML = `<h1>${B.qtitle}</h1>${bsw}<p class="muted" style="margin-top:12px">${bsw && mBook() === 6 ? 'Level 6 題目還沒加入,敬請期待。' : `尚未匯入題庫(<code>${B.qfile}</code>)。`}</p>`; return; }
   if (S.pview === 'unit') return renderUnit();
   const sub = gsat && S.extra && typeof extraSubHead === 'function', psub = sub ? (S.psub || 'exam') : 'exam';
   if (sub && psub !== 'exam') { app.innerHTML = `<h1>練習題本</h1>${extraSubHead(psub)}${extraSubBody(psub)}`; return; }
   const t = qTotals(), w = t.wrong, units = unitList();
-  app.innerHTML = `<h1>${sub ? '練習題本' : B.qtitle}</h1>${sub ? extraSubHead('exam') : ''}${gsat ? `<p class="muted small" style="margin:4px 0 0">大考中心歷年學科能力測驗英文科 · 第壹部分 詞彙題(第 1–10 題)</p>` : ''}<div class="stack" style="margin-top:12px">
+  app.innerHTML = `<h1>${sub ? '練習題本' : B.qtitle}</h1>${sub ? extraSubHead('exam') : bsw}${gsat ? `<p class="muted small" style="margin:4px 0 0">大考中心歷年學科能力測驗英文科 · 第壹部分 詞彙題(第 1–10 題)</p>` : ''}<div class="stack" style="margin-top:12px">
   <section class="card"><div class="row between"><h2>總進度</h2><span class="muted small">共 ${t.total} 題 · ${units.length} 個${uw}</span></div>
     <div class="bigscore"><b>${t.ok}</b><span>/ ${t.total} 題目前答對</span></div>
     <div class="seg"><i class="g" style="width:${t.ok / t.total * 100}%"></i><i class="r" style="width:${t.wrong / t.total * 100}%"></i></div>
@@ -757,6 +788,7 @@ async function exClick(t, s) {
 document.addEventListener('click', async e => {
   const t = e.target.closest('button'); if (!t) return;
   if (t.dataset.bank) return setBank(t.dataset.bank);
+  if (t.dataset.mbook) { if (S.settings.matBook !== t.dataset.mbook) { S.settings.matBook = t.dataset.mbook; S.pview = 'main'; S.punit = null; S.wrongType = 'all'; await saveSettings(); render(); } return; }
   if (t.dataset.enter) return setBank(t.dataset.enter);
   if (t.dataset.tab) return setTab(t.dataset.tab);
   if (t.dataset.pgunit) { S.tab = 'practice'; S.punit = +t.dataset.pgunit; S.pview = 'unit'; S.wrongType = 'all'; document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === 'practice')); return render(); }
