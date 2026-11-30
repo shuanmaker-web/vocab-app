@@ -1,0 +1,122 @@
+# 字彙王 Level 6 練習題本 — 照片轉錄(題目頁 + 官方解答)
+# 格式:
+#   @unit N
+#   F|題號|題目(空格用 x______y,照書上首尾字母)|答案|詞性|中文
+#   M|題號|題目(空格用 ______)|答案|詞性|中文|選項A;選項B;選項C;選項D
+#   BOX|選項A;…;選項F        (配合題字盒,作用到下一個 BOX 之前的 X 題)
+#   X|題號|題目|答案|詞性|中文
+@unit 1
+F|1|The audience stood to a______d loudly after the magician's amazing trick.|applaud|v.|鼓掌
+F|2|Students should prepare their materials b______d to save time during the experiment.|beforehand|adv.|事先
+F|3|Nina decided to file a police report regarding the neighbor's constant noise and verbal h______t, hoping to stop the problem legally.|harassment|n.|騷擾行為
+F|4|Scientists are trying to t______t lab-grown tissues into patients to repair damaged organs.|transplant|v.|移植
+F|5|The roots of many modern sports o______e in ancient Greece, dating back thousands of years.|originate|v.|起源
+M|6|The wine's rich flavor perfectly ______ the grilled fish dish, making the entire meal taste even better than each item alone.|complements|v.|為…增色|perches;implants;complements;transmits
+M|7|Most health experts ______ it necessary to exercise at least thirty minutes daily and maintain a balanced diet for good health.|deem|v.|認為|deem;sharpen;deepen;evoke
+M|8|Sense of humor is ______, which means a joke that one person enjoys may confuse another.|subjective|adj.|主觀的|excessive;mournful;proficient;subjective
+M|9|Hank couldn't sleep well because of the ______ caused by the party next door.|disturbance|n.|干擾|comfort;reign;evocation;disturbance
+M|10|Doctors warn that eating a(n) ______ of sugar and fatty foods can lead to serious health problems, such as heart disease and diabetes.|excess|n.|過量|astronaut;excess;capsule;glacier
+BOX|abide;cavity;magnify;intersection;hospitable;latitude
+X|11|The dentist found a(n) ______ in the patient's tooth that was causing him pain, and filled it immediately.|cavity|n.|蛀牙洞
+X|12|All drivers must ______ by traffic rules to ensure safety on the road.|abide|v.|遵守
+X|13|The family living next door is very ______ and often invites us for dinner.|hospitable|adj.|好客的
+X|14|Please be careful when you cross the busy ______ near the train station.|intersection|n.|十字路口
+X|15|Microscopes are used to ______ objects that are too small to be seen by the human eye.|magnify|v.|放大
+BOX|martial;mourn;snore;refine;disturbing;sneeze
+X|16|The company aims to ______ its product design to make it more user-friendly.|refine|v.|改善
+X|17|People gathered at the park to ______ those lost in the plane crash.|mourn|v.|哀悼
+X|18|The museum displays ancient weapons and other ______ items from past wars.|martial|adj.|軍事的
+X|19|It is ______ that some people don't believe in climate change despite the evidence.|disturbing|adj.|引起恐慌的
+X|20|Covering your mouth and nose when you ______ is important for hygiene.|sneeze|v.|打噴嚏
+@unit 2
+F|1|After years of waiting for justice, the court's final decision brought true c______e to the victim's family.|closure|n.|寬慰
+F|2|The palace looks truly m______c at night when all the lights are on.|majestic|adj.|壯麗的
+F|3|The company's sales dropped d______y after the scandal was reported.|drastically|adv.|大幅度地
+F|4|The museum works hard to p______e ancient artifacts so that future generations can learn from them.|preserve|v.|保存
+F|5|The rescue team e______red to save the hikers before nightfall in order to keep them from further danger.|endeavored|v.|奮力
+M|6|The smartphone was recalled after users complained it was ______ and shut down randomly.|defective|adj.|有問題的|aboriginal;outgoing;wholesome;defective
+M|7|Many office workers take a vitamin ______ to maintain their energy throughout long workdays.|supplement|n.|補充(物)|caretaker;anchor;supplement;eyebrow
+M|8|The school added modern equipment to ______ students' learning experience and make classes more interesting.|enhance|v.|提高|nurture;graze;enhance;reside
+M|9|Environmental groups have urged the public to support the ______ of forests so as to protect endangered species.|conservation|n.|保護|rehearsal;conservation;aluminum;sociology
+M|10|From the evidence presented, the jury could reasonably ______ that the suspect was guilty.|infer|v.|推論|infer;reserve;soothe;beep
+BOX|haunted;eyelashes;velvet;socialize;preventive;conserve
+X|11|Wearing a mask is a ______ measure during flu season; therefore, many schools require students to keep them on indoors.|preventive|adj.|預防的
+X|12|The hotel is believed to be ______, as guests often report hearing strange noises at night and refuse to stay there alone.|haunted|adj.|鬧鬼的
+X|13|The model put on mascara to make her ______ look longer and thicker.|eyelashes|n.|睫毛
+X|14|Some people attend evening parties to ______ and make new friends, while others prefer spending quiet evenings alone.|socialize|v.|社交
+X|15|Turning off lights when leaving a room is a simple way to ______ electricity.|conserve|v.|節約
+BOX|defect;textile;mainland;residence;permissible;jade
+X|16|The engineer spotted a minor ______ in the software that caused the system to crash.|defect|n.|瑕疵
+X|17|It is not ______ to enter the lab unless all safety rules are followed.|permissible|adj.|允許的
+X|18|Sherry bought a bracelet made of pure ______ as a gift for her mother.|jade|n.|玉
+X|19|Many retired people chose to live in the seaside ______ for its calm and pleasant environment.|residence|n.|住所
+X|20|The city is famous for producing high-quality ______ goods made from locally grown cotton and silk.|textile|n.|紡織物
+@unit 3
+F|1|The child's recovery after the serious accident was so m______s that even doctors were amazed.|miraculous|adj.|奇蹟般的
+F|2|The government tried to s______s the spread of false information on social media by introducing stricter online regulations.|suppress|v.|抑制
+F|3|As an a______e, Jenny spent two years learning baking skills from a master pastry chef.|apprentice|n.|學徒
+F|4|The sudden o______k of the disease caused schools and offices to close temporarily.|outbreak|n.|(疾病、危險等壞事的)爆發
+F|5|Moved by the mountain's morning s______r as the first rays of light touched the peaks, the hikers stood silently and enjoyed this beautiful moment.|splendor|n.|壯麗
+M|6|Organic farmers prefer using natural ______ instead of chemicals, in order to protect the environment.|fertilizer|n.|肥料|cucumber;vineyard;treasury;fertilizer
+M|7|Reading literature from different cultures is a great way to ______ your perspective on global issues.|enrich|v.|使豐富|dwell;lodge;enrich;groan
+M|8|The elephant ______ in Africa has dropped significantly due to the illegal ivory trade.|population|n.|族群|population;reliance;beverage;sanitation
+M|9|Proper personal ______ is essential to prevent the spread of germs and keep everyone healthy.|hygiene|n.|衛生|treasure;hygiene;resistance;prosperity
+M|10|The new resort is located in a quiet ______ village surrounded by clear blue water.|coastal|adj.|沿海的|enormous;glorious;serial;coastal
+BOX|inland;captivity;medieval;vine;wag;resist
+X|11|Wildlife experts are working to release dolphins born in ______ back into the ocean.|captivity|n.|圈養
+X|12|The museum features a(n) ______ hall filled with armor, paintings, and books from the 14th century.|medieval|adj.|中世紀的
+X|13|Since David likes to collect everything luxurious, it was hard for him to ______ the temptation to buy that limited-edition watch.|resist|v.|抵制
+X|14|The explorer traveled to deep ______ areas to document rare plants that grow far from the coast.|inland|adj.|內陸的
+X|15|The puppy began to ______ its tail wildly the moment its owner walked through the door.|wag|v.|(尾巴或手指)擺動
+BOX|coral;renowned;rely;lifelong;itch;capture
+X|16|Forest ecosystems provide many species with the resources they ______ on for survival.|rely|v.|依賴
+X|17|Ed made a ______ commitment to promoting music education in local schools.|lifelong|adj.|終生的
+X|18|The divers were amazed by the colorful ______ reefs near the tropical island.|coral|n.|珊瑚
+X|19|After wearing the wool sweater all day, Mia couldn't stop scratching an annoying ______ on her neck.|itch|n.|癢
+X|20|The photographer managed to ______ the athlete's determination in a single powerful image.|capture|v.|捕捉
+@unit 4
+F|1|The artist's e______c style includes painting with unusual materials like coffee and sand.|eccentric|adj.|怪異的
+F|2|The customers frequently complained about the food quality; a______y, the manager replaced the old chef with a new one.|accordingly|adv.|因此
+F|3|Workers on the coffee p______n harvest beans by hand during the busy season.|plantation|n.|(熱帶地區的)種植地
+F|4|After recovering from illness, Grandma returned to gardening with v______r.|vigor|n.|活力
+F|5|The m______s children drew funny pictures with markers on their sleeping father's face.|mischievous|adj.|(人、行為等)愛惡作劇的
+M|6|Modern ______ has made it possible for people to travel across the ocean in just a few hours.|aviation|n.|航空(學)|aviation;certificate;renovation;efficiency
+M|7|John was asked to remain ______ while the artist painted his portrait.|stationary|adj.|靜止的|disabled;naughty;avian;stationary
+M|8|With hard work and determination, Sarah managed to overcome every ______ in her career.|hurdle|n.|障礙|lotion;booklet;hurdle;virgin
+M|9|During the soccer match, players sometimes accidentally ______ while trying to reach the ball.|collided|v.|相撞|enabled;collided;flourished;tucked
+M|10|The documentary ______ three generations, showing how the family business developed.|spanned|v.|(時間)持續|restored;thrived;spanned;roamed
+BOX|intellect;rash;credible;stunned;intruded;examinee
+X|11|Regretting her ______ purchase, Sally realized she should have thought twice before buying the expensive bag.|rash|adj.|輕率的
+X|12|News reporters must check information with ______ sources before publishing any story.|credible|adj.|可信的
+X|13|The teacher reminded each ______ to double-check their answers before handing in the test paper.|examinee|n.|考生
+X|14|The thieves ______ into the museum in broad daylight and stole many priceless jewels.|intruded|v.|闖入
+X|15|The athlete's sudden retirement announcement ______ fans around the world.|stunned|v.|使震驚
+BOX|certify;altitude;encyclopedia;firecrackers;orphan;linger
+X|16|Airplane cabins must maintain proper air pressure when flying at a high ______.|altitude|n.|海拔高度
+X|17|The charitable organization provides shelter and education for every ______ in the city.|orphan|n.|孤兒
+X|18|After the party ended, some guests continued to ______ in the garden and chat.|linger|v.|徘徊
+X|19|The noise from the ______ during New Year celebrations can frighten pets and small animals.|firecrackers|n.|鞭炮
+X|20|The student used an online ______ to look up information for her science project.|encyclopedia|n.|百科全書
+@unit 5
+F|1|Waiting for the delayed flight felt like an e______y to the tired passengers.|eternity|n.|永恆
+F|2|The survival guide provides a clear list of e______e wild berries to help hikers avoid eating poisonous ones.|edible|adj.|可食用的
+F|3|Despite everyone's advice, the o______e child refused to change his mind.|obstinate|adj.|固執的
+F|4|The new course gives students a remarkable b______h of knowledge across different fields.|breadth|n.|廣度
+F|5|The medicine may i______e sleep, so patients are advised not to drive after taking it.|induce|v.|導致
+M|6|This piece of furniture is made from ______ materials that look like wood but cost less.|synthetic|adj.|(人工)合成的|airtight;synthetic;reproductive;comparative
+M|7|To reduce waste, people are encouraged to ______ old clothes responsibly by donating or recycling them.|discard|v.|丟棄|compare;discard;suspend;rotate
+M|8|Yesterday, the Japanese prime minister met with her British ______ to discuss trade agreements.|counterpart|n.|相對應的人或事物|parliament;airway;counterpart;hemisphere
+M|9|In ancient times, the stars served as a guide for sailors to ______ through the open ocean.|navigate|v.|航行|navigate;wander;revolve;persuade
+M|10|The mother hummed a soft ______ to calm her crying baby at bedtime.|lullaby|n.|搖籃曲|acre;flake;jingle;lullaby
+BOX|comparable;spectacular;vanilla;accumulate;flawed;polar
+X|11|The quality of this handmade bag is ______ to that of expensive designer brands.|comparable|adj.|可相比的
+X|12|If you use a magnifying glass to take a closer look at this antique vase, you'll see tiny chips that show it is slightly ______.|flawed|adj.|有瑕疵的
+X|13|The sunset over the ocean was absolutely ______, especially with the surface reflecting golden light.|spectacular|adj.|壯觀的
+X|14|Many individuals ______ wealth by saving money regularly over many years.|accumulate|v.|累積
+X|15|Emperor penguins have adapted to survive in the harsh ______ climate of Antarctica.|polar|adj.|極地的
+BOX|chirp;reef;rotation;excel;lull;suspense
+X|16|The gentle sound of rain can easily ______ me into a peaceful sleep.|lull|v.|使放鬆
+X|17|The detective movie kept the audience in ______ and didn't reveal the murderer's identity until the last minute.|suspense|n.|懸念
+X|18|The work schedule of this company includes a weekly ______ system so everyone gets a chance to work different shifts.|rotation|n.|輪流
+X|19|The experienced scuba divers discovered a beautiful coral ______ full of colorful marine life.|reef|n.|礁
+X|20|With regular practice and a strong interest in numbers, the student was able to ______ in math.|excel|v.|擅長
