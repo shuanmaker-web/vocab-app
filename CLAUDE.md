@@ -117,7 +117,12 @@ IndexedDB** — it is not on any server and cannot be recovered if a change corr
 - 字彙王 bank 改名「字彙王 Level 3-6」,單字學習 / 練習題本 頁上方有 **Level 3-5 ｜ Level 6** 切換(存在 settings.matBook,'35' 或 '6')。
 - Level 6(Unit 1–25)資料放在 **`data/material6.json`(words)** 與 **`data/questions6.json`(questions)**,格式同 material.json / questions.json。
   題目來源:`tools/level6/uNN-uMM.txt`(照片轉錄,格式見檔頭)→ `python3 tools/level6/build_questions6.py` 重建 questions6.json(只動這個檔,會檢查提示字母/選項/編號)。
-  **進度:題本 Unit 1–5 已轉錄(100 題,sw v118);單字學習(material6.json)尚未加入。****單字 id 用 `m6-` 開頭、題目 id 用 `L6-` 開頭(例 `L6-u1-1`),題目的 `wid` 指向 `m6-` 單字**
+  單字來源:`tools/level6/words_uNN-uMM.txt`(word|pos|zh|ex,依課本順序)→ `python3 tools/level6/build_material6.py`
+  重建 material6.json,並把 questions6.json 每題的 wid 指到對應單字(重建題本後要再跑一次這支)。
+  Level 6 單字學習 = **課本全部單字**(老師指定,不只題目答案):編號主字 + 衍生字、同、反、形似字、易混淆、溫故、字根字首框、
+  重點補充框內的單一個字(如 mascara、extroverted、Congress);不收片語。格式同上面「書本單字補充」。Level 3-5 已有的字照收(另一冊)。
+  選擇題的干擾選項只從同一冊抽(Level 6 不會混到 Level 3-5 的字,反之亦然)。
+  **進度:Unit 1–5 完成 — 題本 100 題 + 單字 305 個(sw v118)。下一個:Unit 6。****單字 id 用 `m6-` 開頭、題目 id 用 `L6-` 開頭(例 `L6-u1-1`),題目的 `wid` 指向 `m6-` 單字**
   (loader 也會自動補前綴),所以與 Level 3-5 的 id/學生進度不會衝突。原本的 material.json / questions.json 完全沒動。
 - 同一個 bank('material'),載入時 Level 6 項目被標 `book: 6`;`bankQs` / `scopeWords` / `unitNums` 只看目前那一冊。
   單元範圍各冊分開(unitFrom/unitTo vs unitFrom6/unitTo6);每日新字額度也分開(daily key `material6:<type>`)。

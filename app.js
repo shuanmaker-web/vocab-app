@@ -254,7 +254,7 @@ function zhGrams(zh) {
 }
 function zhAlike(a, b) { const ga = zhGrams(a); for (const g of zhGrams(b)) if (ga.has(g)) return true; return false; }
 function distractors(target, bank, field) {
-  const pool = S.words[bank].filter(w => w.id !== target.id && w[field] && w[field] !== target[field] && (field !== 'zh' || !zhAlike(w.zh, target.zh)));
+  const pool = S.words[bank].filter(w => w.id !== target.id && (bank !== 'material' || bookOf(w) === bookOf(target)) && w[field] && w[field] !== target[field] && (field !== 'zh' || !zhAlike(w.zh, target.zh)));
   const score = w => (w.pos && w.pos === target.pos ? 2 : 0) + (target.lv && w.lv === target.lv ? 2 : target.lv && Math.abs(w.lv - target.lv) === 1 ? 1 : 0)
     + (target.list && w.list === target.list ? 1 : 0) + (field === 'w' && suffix(w.w) === suffix(target.w) ? 1 : 0) + Math.random() * 1.5;
   const seen = new Set([target[field]]), out = [];
