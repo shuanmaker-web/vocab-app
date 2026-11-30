@@ -120,9 +120,11 @@ IndexedDB** — it is not on any server and cannot be recovered if a change corr
   單字來源:`tools/level6/words_uNN-uMM.txt`(word|pos|zh|ex,依課本順序)→ `python3 tools/level6/build_material6.py`
   重建 material6.json,並把 questions6.json 每題的 wid 指到對應單字(重建題本後要再跑一次這支)。
   Level 6 單字學習 = **課本全部單字**(老師指定,不只題目答案):編號主字 + 衍生字、同、反、形似字、易混淆、溫故、字根字首框、
-  重點補充框內的單一個字(如 mascara、extroverted、Congress);不收片語。格式同上面「書本單字補充」。Level 3-5 已有的字照收(另一冊)。
+  重點補充框內的字**與片語**(老師 2026-11-30 指定片語要收)。格式同上面「書本單字補充」。Level 3-5 已有的字照收(另一冊)。
+  片語:pos 寫 `phr.`,排在所屬單字後面(照書);書上用「/」的寫成完整幾種說法(`drastic action/drastic measures`),
+  拼字任一種都算對;卡片上以「 / 」分開、字體較小(.word.phr)。拼字時 sb./sth. 的句點可打可不打。
   選擇題的干擾選項只從同一冊抽(Level 6 不會混到 Level 3-5 的字,反之亦然)。
-  **進度:Unit 1–5 完成 — 題本 100 題 + 單字 305 個(sw v118)。下一個:Unit 6。****單字 id 用 `m6-` 開頭、題目 id 用 `L6-` 開頭(例 `L6-u1-1`),題目的 `wid` 指向 `m6-` 單字**
+  **進度:Unit 1–5 完成 — 題本 100 題 + 單字 358 個(含片語 52 個)(sw v118)。下一個:Unit 6。****單字 id 用 `m6-` 開頭、題目 id 用 `L6-` 開頭(例 `L6-u1-1`),題目的 `wid` 指向 `m6-` 單字**
   (loader 也會自動補前綴),所以與 Level 3-5 的 id/學生進度不會衝突。原本的 material.json / questions.json 完全沒動。
 - 同一個 bank('material'),載入時 Level 6 項目被標 `book: 6`;`bankQs` / `scopeWords` / `unitNums` 只看目前那一冊。
   單元範圍各冊分開(unitFrom/unitTo vs unitFrom6/unitTo6);每日新字額度也分開(daily key `material6:<type>`)。

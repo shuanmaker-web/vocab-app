@@ -287,7 +287,7 @@ function editOps(a, b) { // levenshtein with backtrace; returns per-char status 
   return { dist: dp[n][m], flags };
 }
 function checkSpelling(input, w) {
-  const norm = s => s.trim().toLowerCase().replace(/\s+/g, ' ');
+  const norm = s => s.trim().toLowerCase().replace(/\s+/g, ' ').replace(/\b(sb|sth)\.?(?=[\s']|$)/g, '$1.'); // phrases: sb/sth with or without the dot
   const user = norm(input), opts = answers(w).map(norm);
   if (opts.includes(user)) return { kind: 'ok', best: answers(w)[opts.indexOf(user)], user };
   let best = null;
@@ -571,11 +571,12 @@ function renderSession() {
   return renderSpell(head, w);
 }
 const exBlock = w => w.ex ? `<div class="ex">${esc(w.ex)}${w.exzh ? `<br><span>${esc(w.exzh)}</span>` : ''}</div>` : '';
+const wShow = w => esc(w.pos === 'phr.' ? String(w.w).split('/').join(' / ') : w.w); // phrases: show alternatives spaced
 const speakBtn = w => `<button class="icon-btn" data-speak="${esc(w.w)}" aria-label="發音">🔊</button>`;
 
 function renderFlash(head, w) {
   const s = S.session;
-  let body = `<div class="card q"><div class="word">${esc(w.w)}</div><div class="pos">${esc(w.pos || '')}</div><div style="margin-top:10px">${speakBtn(w)}</div>`;
+  let body = `<div class="card q"><div class="word${w.pos === 'phr.' ? ' phr' : ''}">${wShow(w)}</div><div class="pos">${esc(w.pos || '')}</div><div style="margin-top:10px">${speakBtn(w)}</div>`;
   if (s.revealed) {
     body += `<div class="zh">${zhH(w.zh)}</div>${exBlock(w)}</div>`;
     const iv = s.practice || s.wrong?.has(w.id) ? ['', '', '', ''] : previewIntervals(s.bank, w.id);
@@ -592,19 +593,19 @@ function renderMcq(head, w) {
     s.q = { id: w.id, reverse, field, opts: shuffle([w, ...ds]), picked: null, t0: Date.now() };
   }
   const q = s.q;
-  let body = `<div class="card q">${q.reverse ? `<div class="muted small">哪一個英文單字的意思是</div><div class="zh">${zhH(w.zh)}</div><div class="pos">${esc(w.pos || '')}</div>` : `<div class="word">${esc(w.w)}</div><div class="pos">${esc(w.pos || '')}</div><div style="margin-top:10px">${speakBtn(w)}</div>`}</div>`;
+  let body = `<div class="card q">${q.reverse ? `<div class="muted small">哪一個英文單字的意思是</div><div class="zh">${zhH(w.zh)}</div><div class="pos">${esc(w.pos || '')}</div>` : `<div class="word${w.pos === 'phr.' ? ' phr' : ''}">${wShow(w)}</div><div class="pos">${esc(w.pos || '')}</div><div style="margin-top:10px">${speakBtn(w)}</div>`}</div>`;
   body += `<div class="opts">${q.opts.map((o, i) => {
     let cls = ''; if (q.picked !== null) cls = o.id === w.id ? 'ok' : i === q.picked ? 'no' : '';
     const hit = q.picked === i && o.id === w.id;
     return `<button class="opt ${cls}${hit ? ' picked' : ''}" data-pick="${i}" ${q.picked !== null ? 'disabled' : ''}><span>${(q.reverse ? esc(o.w) : zhH(o.zh))}</span>${hit ? '<b class="opt-tag">✓ 正確</b>' : ''}</button>`;
   }).join('')}</div>`;
-  if (q.picked !== null) body += `<div class="card" style="margin-top:12px"><b>${esc(w.w)}</b> ${esc(w.pos || '')} — ${zhH(w.zh)}${exBlock(w)}</div><button class="btn block" style="margin-top:12px" data-act="next">下一題</button>`;
+  if (q.picked !== null) body += `<div class="card" style="margin-top:12px"><b>${wShow(w)}</b> ${esc(w.pos || '')} — ${zhH(w.zh)}${exBlock(w)}</div><button class="btn block" style="margin-top:12px" data-act="next">下一題</button>`;
   app.innerHTML = head + body;
 }
 
 function renderSpell(head, w) {
   const s = S.session, r = s.spellResult;
-  let body = `<div class="card q"><div class="muted small">請拼出這個字</div><div class="zh">${zhH(w.zh)}</div><div class="pos">${esc(w.pos || '')}${w.w.includes('/') ? '' : ` · ${w.w.length} 個字母`}</div><div style="margin-top:10px">${speakBtn(w)}</div>${s.hint ? `<div class="pos" style="margin-top:6px">提示:${esc(w.w[0])}${'・'.repeat(Math.max(0, answers(w)[0].length - 1))}</div>` : ''}</div>`;
+  let body = `<div class="card q"><div class="muted small">請拼出這個字</div><div class="zh">${zhH(w.zh)}</div><div class="pos">${esc(w.pos || '')}${w.w.includes('/') || w.w.includes(' ') ? '' : ` · ${w.w.length} 個字母`}</div><div style="margin-top:10px">${speakBtn(w)}</div>${s.hint ? `<div class="pos" style="margin-top:6px">提示:${esc(w.w[0])}${'・'.repeat(Math.max(0, answers(w)[0].length - 1))}</div>` : ''}</div>`;
   if (!r) {
     body += `<form id="spell-form" style="margin-top:14px" autocomplete="off"><input class="field" id="spell-in" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="輸入英文" aria-label="拼字答案"><div class="row" style="margin-top:12px"><button type="button" class="btn ghost" data-act="hint" ${s.hint ? 'disabled' : ''}>提示</button><button type="button" class="btn ghost" data-act="giveup">不會</button><button class="btn grow" type="submit">送出</button></div></form>`;
   } else {

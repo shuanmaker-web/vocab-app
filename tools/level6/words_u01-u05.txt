@@ -1,12 +1,15 @@
 # 字彙王 Level 6 課本單字 Unit 1–5(照片轉錄)。格式:word|pos|zh|ex(第一個例句);@unit N 換單元
-# 收:編號主字 + 衍生字、同、反、形似字、易混淆、溫故、字根字首框、重點補充框內的單一個字;不收片語。
+# 收:編號主字 + 衍生字、同、反、形似字、易混淆、溫故、字根字首框、重點補充框內的字與片語(phr.;書上用 / 的寫成完整的幾種說法,拼任一種都算對)。
 @unit 1
 abide|v.|忍受;容忍|Gigi couldn't abide the smell of cigarette smoke and had to leave immediately.
+abide by sth.|phr.|遵守;遵循(法律、協定等)|If you join the team, you have to abide by the coach's training schedule.
 applaud|v.|鼓掌;稱讚|At the end of the concert, the audience stood to applaud the performers.
 applause|n.|掌聲;喝彩|Applause filled the stadium when the basketball player made three shots in a row.
+round of applause|phr.|熱烈掌聲|The speaker received a round of applause after his inspirational speech.
 astronaut|n.|太空人|When I was a child, I dreamed of becoming an astronaut.
 beforehand|adv.|事先;預先|Hank read the instructions beforehand, so assembling the furniture became much easier.
 capsule|n.|膠囊;太空艙|To stay healthy, Adam takes a vitamin C capsule each morning.
+time capsule|phr.|時空膠囊|The locals found a time capsule buried beneath the old church.
 cavity|n.|洞;孔;空隙;蛀牙洞|The bird built its nest in a cavity in the old tree.
 complement|v./n.|v. 補充;使完善;為…增色 ｜ n. 補充物|The sauce complements the chicken by adding a peppery flavor.
 complementary|adj.|互補的;補充的|Mary and John have complementary roles in the project: she leads planning, while he executes.
@@ -22,9 +25,11 @@ disturbing|adj.|令人不適的;引起恐慌的|The movie is not suitable for ch
 evoke|v.|引起;喚起(記憶或感情)|Walking through this old neighborhood evoked memories of my youth.
 evocation|n.|引起;喚起(記憶或感情)|The faded photographs were an evocation of days gone by.
 excess|n.|超過;過量|An excess of rain during the typhoon season caused the river to overflow.
+excess baggage|phr.|超重行李|You'll need to pay an additional fee if you have excess baggage.
 excessive|adj.|過度的;過量的|Excessive drinking can lead to serious health problems, including liver disease and heart issues.
 glacier|n.|冰川;冰河|Scientists are studying how climate change is melting glaciers in polar regions.
 harassment|n.|騷擾行為|The company has a strict policy against workplace harassment.
+sexual harassment|phr.|性騷擾|Sexual harassment is illegal and can result in serious consequences.
 harass|v.|騷擾|If you see someone being harassed on the metro, report it to staff.
 hospitable|adj.|好客的;友好的|People in Taiwan are known for being hospitable to visitors from around the world.
 hospitality|n.|好客;殷勤|Our host showed great hospitality, even preparing delicious home-cooked meals for us.
@@ -34,8 +39,12 @@ interview|n.|面試|Josh prepared for the job interview by researching the compa
 latitude|n.|緯度|Countries near the equator have low latitude, which means they are generally warmer.
 longitude|n.|經度|Tokyo is located at approximately 139 degrees east longitude and 35 degrees north latitude.
 magnify|v.|放大;擴大;誇大;使(問題)加劇|The microscope can magnify bacteria 1000 times.
+magnifying glass|phr.|放大鏡|The detective used a magnifying glass to examine the tiny fingerprints at the crime scene.
 martial|adj.|軍事的;戰爭的|Ancient warriors were admired for their martial skills in sword fighting and archery.
+martial arts|phr.|武術|Linda has practiced martial arts for five years and can now teach beginners the basics.
+martial law|phr.|戒嚴|The government declared martial law after the violent protests escalated.
 mourn|v.|哀悼;為…哀傷|Football fans mourn the loss of their favorite player, who died in a car accident last month.
+mourn sb.'s death/mourn sb.'s loss|phr.|哀悼某人的亡故|People around the world mourned the famous singer's death when the news was announced.
 mournful|adj.|悲傷的;哀痛的|The mournful sound of the violin made everyone in the concert hall feel sad.
 originate|v.|起源;發源|Many English words originate from Latin, so learning Latin roots helps you learn English vocabulary.
 origin|n.|起源;由來|The origin of the universe has fascinated humans for centuries.
@@ -64,19 +73,25 @@ soundproof|adj.|隔音的|Amelia installed soundproof curtains to block out stre
 aboriginal|adj.|原住民的;土著的|Many aboriginal tribes have their own unique languages and customs.
 indigenous|adj.|當地的;土生土長的|A lot of indigenous languages around the world are in danger of disappearing.
 aluminum|n.|鋁|Most drink cans are made of aluminum because it is lightweight and recyclable.
+aluminum foil|phr.|鋁箔(作包裝材料)|Many people use aluminum foil when cooking or storing food.
 anchor|n.|錨;(電臺)節目主播|The ship dropped its anchor in the calm bay and stayed there overnight.
 anchorage|n.|停泊地;錨地|The harbor provides a safe anchorage for fishing boats during storms.
 beep|v./n.|v. 發出嗶嗶聲 ｜ n. 嗶嗶聲|The microwave will beep three times when the food is cooked.
 caretaker|n.|(英)管理員|The school caretaker locks all the doors and turns off the lights every evening.
 custodian|n.|管理員;保管人|This building custodian has worked here for twenty years and knows every corner well.
 closure|n.|倒閉;關閉;解脫;寬慰|The closure of the factory left hundreds of workers unemployed.
+sense of closure|phr.|解脫感;釋懷|Talking to the counselor gave Lisa a sense of closure about her father's death.
 conserve|v.|保護;保存(資源、環境等)|We must conserve natural resources so that future generations can live sustainably.
+conserve energy/conserve electricity/conserve water|phr.|節約能源/電力/水|We can help conserve energy by unplugging electronic devices when they are not in use.
+conserve wildlife|phr.|保護野生動物|National parks work hard to conserve wildlife and protect endangered species.
 conservation|n.|保護;保存|The conservation of old buildings requires careful planning and funding.
 preserve|v.|保存;維護(原貌、狀態等)|The library preserves its rare books by controlling humidity levels.
 reserve|v.|預約;保留|This restaurant is so popular that you need to reserve a table in advance.
 defect|n./v.|n. 缺點;瑕疵;生理缺陷 ｜ v. 叛變;投敵|The manufacturer recalled all cars with the same engine defect to prevent accidents.
+genetic defect|phr.|基因缺陷|Some genetic defects can be detected before birth through prenatal testing.
 defective|adj.|有缺陷的;有問題的|The store offered a full refund for the defective electronic device.
 drastic|adj.|嚴厲的;激烈的;急劇的|The company made drastic changes to its business strategy after losing millions of dollars.
+drastic action/drastic measures|phr.|激烈的行動/嚴厲的措施|The government took drastic measures to control the spread of the disease.
 drastically|adv.|徹底地;大幅度地|Social media has drastically changed how we access information.
 endeavor|v./n.|v. 努力;奮力 ｜ n. 努力;嘗試|The organization endeavors to support underprivileged children through education.
 strive|v.|努力;奮鬥|We must strive to eliminate poverty and inequality in our society.
@@ -91,12 +106,14 @@ haunt|v.|(鬼魂)出沒;使苦惱;縈繞心頭|According to local people, ghosts
 haunted|adj.|鬧鬼的|Visitors claim they hear strange noises in the haunted theater at night.
 infer|v.|推斷;推論|Students learn to infer the meaning of new words from context while reading.
 inference|n.|推斷;結論|Mario arrived home late, so my inference was that he had stayed out with friends.
+make an inference/draw an inference|phr.|做出推論|The detective made an inference based on the evidence found at the crime scene.
 refer|v.|談及;查閱|The professor reminded students to refer to trustworthy sources when writing their research papers.
 imply|v.|暗示;暗指|Mark's hesitation implied that he was unsure about the plan.
 jade|n.|玉;翡翠|The ancient Chinese believed that jade could bring good luck and protection.
 mainland|n./adj.|n. 大陸;本土 ｜ adj. 大陸的;本土的|Many people travel by ferry between the island and the mainland every day.
 majestic|adj.|雄偉的;壯麗的|The majestic mountain peak was covered with snow throughout the year.
 majesty|n.|威嚴;壯麗|Visitors stood in silence, admiring the majesty of the ancient temple.
+His Majesty/Her Majesty/Your Majesty|phr.|(對國王或女王的尊稱)陛下|James was among the guests invited to tea with His Majesty the King at the royal palace.
 nurture|v./n.|v. 養育;培養(尤指幼兒或植物) ｜ n. 培育;後天教育|Good teachers know how to nurture students' creativity and help them develop their talents.
 nature|n.|自然;天性|It is human nature to seek happiness and avoid pain.
 outgoing|adj.|好交際的;外向的|Cindy is an outgoing person who loves meeting new people.
@@ -132,41 +149,59 @@ apprentice|n./v.|n. 學徒 ｜ v. 當(某人的)學徒|The young apprentice lear
 apprenticeship|n.|學徒制度|The apprenticeship program combines classroom learning with hands-on experience.
 beverage|n.|飲料|The restaurant offers a variety of beverages including tea, coffee, and juice.
 captive|adj./n.|adj. 俘虜的;被囚禁的 ｜ n. 俘虜;囚犯|Captive birds often show different behaviors compared to their wild counterparts.
+hold sb. captive/take sb. captive|phr.|扣押、關押某人|During the war, rebel forces held many soldiers captive for months.
 captivity|n.|關押;囚禁;圈養|The breeding program helps endangered species reproduce successfully in captivity.
+be held in captivity|phr.|被監禁;被圈養|Many prisoners of war were held in captivity for years, far from their families.
 capture|v.|俘虜;捕獲;拍攝;捕捉;贏得;奪得|The soldiers captured the enemy soldiers during the battle.
 coral|n./adj.|n. 珊瑚 ｜ adj. 珊瑚紅的|The Great Barrier Reef in Australia is home to thousands of different coral species.
+coral reefs/coral islands|phr.|珊瑚礁/島|Coral reefs are threatened by pollution, overfishing, and rising ocean temperatures.
 cucumber|n.|黃瓜|This bowl of salad contains fresh lettuce, tomatoes, and sliced cucumber.
+as cool as a cucumber/cool as a cucumber|phr.|十分冷靜;泰然自若|Even during the emergency, the pilot remained as cool as a cucumber.
 sea cucumber|n.|海參|In Japan, sea cucumber is considered a delicacy and is often served at high-end restaurants.
 dwell|v.|居住;棲身|Polar bears dwell in the Arctic regions and are well adapted to cold climates.
+dwell on sth./dwell upon sth.|phr.|老是想著;一直說(不好或令人不快的事情)|Try not to dwell on your mistakes; instead, learn from them and move forward.
 dwelling|n.|房屋;住處|The ancient dwellings provide valuable insights into how people lived centuries ago.
 enrich|v.|使豐富;充實;使富有;使富裕|Traveling to different countries can enrich your understanding of other cultures.
 enrichment|n.|豐富;充實|The museum provided cultural enrichment by exposing visitors to art and history.
 fertility|n.|(土地的)肥沃;生殖力;繁殖能力|The fertility of the soil in this region makes it ideal for growing various crops.
+fertility rate|phr.|生育率|New government policies aim to increase the fertility rate to support population growth.
 fertile|adj.|肥沃的;有生育能力的|The fertile farmland produces abundant harvests that feed millions of people each year.
 fertilize|v.|施肥;使受精;授粉|Farmers fertilize their fields in spring to help crops grow better.
 fertilizer|n.|肥料|Too much fertilizer can damage the soil and harm plants.
 groan|v./n.|v. 呻吟;嘆息;抱怨;埋怨 ｜ n. 呻吟聲;嘆息聲|The injured player groaned in pain when the doctor examined his broken leg.
+moan and groan|phr.|抱怨連連;怨聲載道|People were moaning and groaning about the flight delay.
 moan|v.|呻吟;抱怨|Alice moaned in pain as the dentist worked on her tooth.
 hygiene|n.|衛生|It is crucial for restaurants to maintain food hygiene to prevent the spread of bacteria.
+personal hygiene|phr.|個人衛生|Good personal hygiene includes washing hands regularly and brushing teeth after meals.
 hygienic|adj.|衛生的|The hospital should maintain hygienic conditions in all departments to prevent infections.
 inland|adj./adv.|adj. 內陸的 ｜ adv. 內陸地|Many inland cities rely on rivers for water, since they don't have access to ocean sources.
 coastal|adj.|沿海的|Many coastal cities are popular tourist destinations because of their beautiful beaches.
 itch|v./n.|v. 發癢 ｜ n. 癢|Because of my allergies, my skin starts to itch whenever I am near cats.
+itch to VR/itch for sth.|phr.|渴望…|After reading a travel magazine, Claire itched to travel somewhere exotic.
+have an itch to VR|phr.|渴望做某事|Tim has an itch to start his own business rather than work for others.
 itchy|adj.|發癢的|The wool sweater made my skin itchy and uncomfortable all day.
 lifelong|adj.|終生的;一輩子的|Music has been David's lifelong dream, and he finally opened his own studio at age forty.
+lifelong learning|phr.|終身學習|Lifelong learning helps people adapt to changes in technology and society.
 lodge|v./n.|v. 正式提出(申請、抗議或投訴等);借宿;安置;為(某人)提供住宿;(使)固定;卡住 ｜ n. 鄉間小屋;度假屋|Lisa lodged a complaint with the hotel manager about the poor service.
 medieval|adj.|中世紀的|Every year, the medieval castle attracts thousands of tourists.
+in medieval times|phr.|在中世紀時期|In medieval times, merchants traveled far to trade goods like spices, silk, and precious metals.
 miraculous|adj.|奇蹟般的;不可思議的|The patient made a miraculous recovery after doctors said there was no hope.
 miracle|n.|奇蹟|It was a miracle that everyone survived the plane crash without serious injuries.
+work miracles|phr.|創造奇蹟;有奇效|A good night's sleep can work miracles for your mood and focus.
 outbreak|n.|(疾病、危險等壞事的)爆發;突然發生|The outbreak of COVID-19 in 2019 affected the whole world.
+break out|phr.|爆發、突然發生|A fire broke out in the restaurant's kitchen, but fortunately all customers escaped in time.
 pimple|n.|痘痘;粉刺|Zoey looked in the mirror and noticed a pimple on her chin.
 populate|v.|居住於;構成…的人口|Various wildlife species populate the Amazon rainforest, making it incredibly diverse.
+densely populated/sparsely populated|phr.|人口稠密/稀疏|Hong Kong is one of the most densely populated cities in the world.
 population|n.|人口;族群|Thanks to new job opportunities, the population of the city has doubled.
 reliance|n.|依賴;信任|The elderly man's reliance on his walking stick increased after his knee surgery last year.
+place reliance on sth.|phr.|信賴;依靠|Travelers place reliance on GPS technology to plan the fastest route to their destination.
 rely|v.|依賴;依靠|Children rely on their parents for food, shelter, and emotional support.
 reliant|adj.|依賴的;依靠的|Many small businesses are reliant on government loans to survive challenging economic times.
 reliable|adj.|可靠的;可信賴的|Nick is a very reliable friend who always keeps his promises.
 renowned|adj.|著名的;受尊敬的|The renowned scientist received the Nobel Prize for his groundbreaking research.
+be renowned as sth.|phr.|以(某身分)聞名|The chef is renowned as one of the best cooks in the country.
+be renowned for sth.|phr.|以(某事物)聞名|Paris is renowned for its fashion, art, and delicious cuisine.
 famous|adj.|著名的|Rome is famous for its ancient architecture and delicious food.
 resistant|adj.|抵制的;抵抗的;抗…的;耐…的|Some elderly people are resistant to change and tend to do things the old way.
 resist|v.|阻擋;抵制|The chocolate cake Billy's mother made was so delicious that he couldn't resist eating two slices.
@@ -180,6 +215,7 @@ suppress|v.|鎮壓;壓制;抑制;忍住|The security team worked to suppress ill
 suppression|n.|鎮壓;壓制;忍住;壓抑|Many journalists condemned the suppression of press freedom after independent newspapers were shut down.
 compress|v.|壓縮|This machine compresses cardboard boxes into small bundles for easier recycling.
 treasury|n.|金庫;寶庫|The university's treasury holds valuable rare books and historical documents collected over decades.
+the Treasury|phr.|財政部|The Treasury announced new economic policies to support small businesses.
 treasure|n./v.|n. 金銀財寶;珠寶;財富 ｜ v. 珍愛;珍藏|The explorer discovered ancient treasure worth millions of dollars in a cave.
 vine|n.|葡萄藤|The old vine in the garden produces sweet grapes every autumn.
 vineyard|n.|葡萄園|The vineyard in France is famous for producing high-quality wine.
@@ -188,6 +224,7 @@ wag|v./n.|v. (尾巴或手指)擺動 ｜ n. (尾巴或手指的)擺動|The dog w
 accordance|n.|依照;依據|The new traffic regulations were implemented in accordance with public safety recommendations.
 accordingly|adv.|照著;相應地;因此|The weather forecast predicted rain for the weekend, so Alice adjusted her plans accordingly.
 altitude|n.|海拔高度|The drone hovered at an altitude of 120 meters to capture aerial footage.
+altitude sickness|phr.|高山症|The guide advised us to climb slowly to avoid altitude sickness.
 attitude|n.|態度|Despite facing challenges, Winnie maintained a positive attitude toward life.
 aviation|n.|航空(學);航空業|The aviation industry has adopted new technologies to improve flight safety.
 avian|adj.|鳥類的|Researchers study avian behavior to understand ecological changes.
@@ -196,6 +233,7 @@ leaflet|n.|傳單;廣告|The organizers distributed leaflets to promote the upco
 certify|v.|(以書面形式)證明;證實|After inspecting the farm, the official agency certified that all ingredients were organically grown.
 certificate|n.|證書|Stuart received a certificate for completing the first-aid training course.
 collision|n.|(車輛的)碰撞;衝突;牴觸|The collision at the busy intersection caused a major traffic jam during rush hour.
+be on a collision course|phr.|必然會有衝突|Economic growth and environmental preservation are on a collision course if sustainability is ignored.
 collide|v.|相撞|The two ships almost collided with each other in the thick fog.
 credible|adj.|可信的;可靠的|Always check multiple sources to make sure the news you read is credible.
 credibility|n.|可信度;可靠性|The politician lost his credibility after making false promises to voters.
@@ -208,6 +246,7 @@ enable|v.|使能夠|New technology enables doctors to diagnose diseases more acc
 eccentric|adj./n.|adj. 怪異的;古怪的 ｜ n. 行為古怪的人|The man's eccentric behavior drew curious looks from passers-by.
 strange|adj.|奇怪的;不尋常的|It seems strange to see the park so empty on a Sunday afternoon.
 encyclopedia|n.|百科全書|Before the Internet, people relied on encyclopedias for research.
+walking encyclopedia|phr.|行走的百科全書;學識淵博的人|Professor Wang is a walking encyclopedia when it comes to Chinese literature.
 examiner|n.|主考官;審查員|Nervous students waited outside the classroom while the examiners prepared the papers.
 examinee|n.|受試者;考生|Each examinee is required to bring identification to the testing center.
 examine|v.|檢查;考試|Vicky examined the document for spelling errors before sending it to her client.
@@ -220,14 +259,18 @@ obstacle|n.|障礙;阻礙|Lack of experience is an obstacle to finding a good jo
 barrier|n.|障礙;隔閡;障礙物|While traveling abroad, we can use gestures to overcome the language barrier.
 intellect|n.|智力;才智|Albert Einstein was admired for his brilliant intellect and revolutionary scientific theories.
 intellectual|adj./n.|adj. 智力的;腦力的 ｜ n. 知識分子|Chess is often seen as an intellectual game, as it requires strategic planning and problem-solving skills.
+intellectual property|phr.|智慧財產權|Copying someone else's work without permission is a violation of intellectual property.
 intrude|v.|闖入;侵擾|Tourists should not intrude into temples without permission.
 intrusion|n.|闖入;侵擾|The celebrity complained about the media's constant intrusion into her private life.
 intruder|n.|闖入者;不速之客|The security alarm detected an intruder trying to break into the building.
 linger|v.|逗留;徘徊;持續留存;停留|David lingered at the coffee shop after his meeting, enjoying the calm atmosphere.
 lingering|adj.|持續的;長時間的|Amy was left with a lingering sense of sadness after watching the film.
 lotion|n.|乳液|Laura applied lotion to her dry skin after taking a hot shower.
+hand lotion|phr.|護手霜|Frequent use of hand lotion can help prevent dry and cracked skin.
+sunscreen lotion|phr.|防曬乳|Before going to the beach, Mia rubbed sunscreen lotion on her arms and legs.
 mischievous|adj.|愛惡作劇的|The mischievous puppy chewed up his owner's shoes.
 mischief|n.|惡作劇;搗蛋|The little kittens always get into mischief when no one is watching.
+full of mischief|phr.|頑皮;淘氣|My son is full of mischief. He put salt in the sugar bowl this morning.
 naughty|adj.|調皮的;淘氣的|The naughty boy hid his sister's toys and pretended he didn't know anything.
 motto|n.|座右銘|The manufacturing company's motto "Quality First" appears on all their products.
 slogan|n.|口號;標語|A good slogan should be short, catchy, and easy to understand.
@@ -235,12 +278,15 @@ orphanage|n.|孤兒院|Oliver grew up in an orphanage after losing his parents.
 orphan|n.|孤兒|The family decided to adopt an orphan and give him a loving home.
 plantation|n.|種植地;農園|The sugar plantation employed hundreds of workers during the harvest season.
 rash|n./adj.|n. 疹子 ｜ adj. 輕率的;魯莽的|The allergic reaction caused a red rash on Lisa's arms and legs.
+break out in a rash|phr.|突然起疹子|After eating seafood, Henry broke out in a rash all over his arms and chest.
 restoration|n.|修復;恢復|The local government funded the restoration of the ancient temple.
 restore|v.|修復;使復原|The museum worked hard to restore the damaged painting to its original beauty.
 renovation|n.|翻新;整修|The hotel is undergoing a complete renovation to modernize its facilities.
 roam|v.|閒逛;漫遊|The cat roamed around the neighborhood, exploring every garden and alley.
 wander|v.|閒逛;遊蕩|Tourists like to wander the streets and discover hidden cafés.
 span|n./v.|n. 一段時間 ｜ v. (時間)持續;跨越;橫跨|The documentary covered a span of fifty years in the country's history.
+attention span|phr.|注意力持續的時間|Young children typically have a short attention span during lessons.
+life span|phr.|壽命|The average life span of humans has increased over the past century.
 stationary|adj.|靜止的;不變的;固定的|The earth is not stationary; rather, it is constantly moving.
 stationery|n.|文具|We need to restock the office stationery before the new quarter begins.
 stun|v.|使震驚;使驚訝|Jessica's sudden announcement of resignation stunned everyone.
@@ -257,6 +303,7 @@ accumulation|n.|累積|The accumulation of dust on the bookshelf shows that nobo
 airtight|adj.|密封的;不透氣的|Store the cookies in an airtight container to keep them fresh.
 airway|n.|呼吸道;固定航線|Since the patient had trouble breathing, the doctor checked if his airway was blocked.
 breadth|n.|寬度;廣度|The breadth of the river is about 200 meters at this point.
+hair's breadth|phr.|極短的距離;毫釐之差|Larry got lucky and escaped the accident by a hair's breadth.
 width|n.|寬度|The width of this road is not enough for two cars to pass.
 breath|n.|呼吸|Emma took a deep breath before diving into the water.
 chirp|v.|啁啾;發出唧唧聲|Birds chirp in the morning to greet the sunrise.
@@ -269,6 +316,7 @@ discard|v./n.|v. 丟棄;拋棄 ｜ n. 不要的東西;廢棄品|Many people disc
 edible|adj.|可食用的|Not all mushrooms in the forest are edible; some are poisonous.
 inedible|adj.|不可食用的|The toxic chemical substance has made the fruits and vegetables in this area inedible.
 eternity|n.|永恆;不朽|The married couple promised to love each other for eternity.
+an eternity|phr.|無窮無盡的一段時間|The last five minutes of the exam felt like an eternity.
 eternal|adj.|永恆的;不朽的|The mountains stood as symbols of eternal strength.
 excel|v.|擅長;突出|Students who excel in science often pursue careers in research or medicine.
 excellent|adj.|優秀的;傑出的|George gave an excellent presentation yesterday, and his manager praised him publicly.
@@ -276,6 +324,7 @@ excellence|n.|優秀;傑出|Miranda is admired for her excellence in painting an
 flake|n.|小薄片;碎片|The paint is coming off in flakes after years of rain and sun.
 snowflake|n.|雪花|A snowflake landed on Gina's eyelashes and slowly melted.
 flaw|n.|錯誤;缺點;瑕疵|The editor pointed out several flaws in the report before it was published.
+fatal flaw|phr.|致命缺陷;根本性錯誤|Engineers discovered a fatal flaw in the design of the new bridge.
 flawed|adj.|有瑕疵的;有缺陷的|The mirror was slightly flawed, with a crack at the edge.
 flawless|adj.|完美無瑕的|After years of practice, the dancer gave a flawless performance on stage.
 hemisphere|n.|半球|In the southern hemisphere, winter occurs from June to August.
@@ -287,11 +336,13 @@ jingle|v./n.|v. 發出叮噹聲 ｜ n. 叮噹聲;(廣播或電視廣告中容易
 livestock|n.|家畜|The farm raises livestock including cows and sheep.
 lullaby|n.|搖籃曲;催眠曲|The mother sang a gentle lullaby to help her baby fall asleep.
 lull|v.|使鎮靜;使放鬆|Soft music lulled the crowd into a relaxed mood.
+lull sb. to sleep|phr.|使某人入睡|The sound of the waves lulled Tina to sleep.
 navigate|v.|導航;航行|Ships use GPS technology to navigate across the ocean.
 navigation|n.|導航;航行|The car's navigation system helps drivers find the best route.
 obstinate|adj.|固執的;頑固的|The obstinate old man insisted on living alone despite his family's concerns.
 stubborn|adj.|固執的;頑固的|Greg is too stubborn to admit that he made a mistake.
 parliament|n.|議會;國會|Once a bill is approved by parliament, it turns into law.
+Parliament|n.|(英國)國會|Members of Parliament debated for hours before reaching an agreement.
 Congress|n.|(美國)國會|The US Congress passed a law to improve healthcare.
 polar|adj.|極地的;截然相反的|Polar explorers face extreme cold and harsh winds during their expeditions.
 reef|n.|礁;暗礁|The ship hit a reef and started to sink.
@@ -299,9 +350,11 @@ reproduce|v.|複製;翻印;複寫;再次發生;重現;繁殖;生育|The museum r
 reproduction|n.|繁殖;生殖;複製品|Plants use flowers and seeds for reproduction.
 reproductive|adj.|繁殖的|Fireflies use light signals as a form of reproductive behavior.
 revolve|v.|旋轉;環繞;轉動|The fan began to revolve slowly when Claire pressed the remote control.
+revolve around sb./revolve around sth.|phr.|以…為中心;圍繞…|Ann's whole life seems to revolve around her job. Her friends hardly see her anymore.
 rotate|v.|旋轉;自轉;輪值;輪流|It takes the Earth 24 hours to rotate on its axis.
 rotation|n.|旋轉;轉動;輪流;換班|The rotation of the Moon keeps the same side facing the Earth.
 spectacle|n.|壯觀的場面、景象|Visitors enjoy the spectacle of thousands of lanterns floating in the night sky.
+make a spectacle of oneself|phr.|使自己丟人現眼、出洋相|Stop yelling! You are making a spectacle of yourself.
 spectacular|adj.|壯觀的;令人驚嘆的|The firework display of this amusement park is absolutely spectacular.
 spectator|n.|(尤指體育比賽的)觀眾|Spectators cheered for their favorite team throughout the baseball game.
 suspension|n.|暫緩;延期;(因犯錯而)暫令停職;暫令停學|The suspension of operations at the factory was necessary for safety inspections.

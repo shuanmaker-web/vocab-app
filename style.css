@@ -599,3 +599,6 @@ button.card.xrow{display:block;margin-top:12px}
 /* 寫作升級學習卡:標題列捲動時固定在頂端(位於上方 bankswitch 之下);單字旁的發音鈕 */
 .topbar.xsticky{position:sticky;top:var(--bsh,0px);z-index:15;background:var(--page,var(--bg));padding:8px 10px;margin-bottom:6px;border-radius:32px;border:2.5px solid #1a1a1a}
 .xwd{display:inline-flex;align-items:center;gap:8px}.xspk{width:24px;height:24px;min-width:24px;font-size:.62rem;flex:none;padding:0;box-shadow:1px 1px 0 #1a1a1a;border-width:2px}
+
+/* 字彙王 Level 6 片語卡:字小一點,長片語不會塞滿卡片 */
+.card.q .word.phr,.word.phr{font-size:clamp(1.35rem,6vw,1.9rem);line-height:1.25}
